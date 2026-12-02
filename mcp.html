@@ -201,6 +201,16 @@ footer small{font:500 13px var(--mono)}
 .fab{position:fixed;bottom:26px;inset-inline-end:26px;width:66px;height:66px;border-radius:50%;background:#22C55E;display:grid;place-items:center;box-shadow:0 0 0 14px rgba(34,197,94,.12), 0 8px 24px rgba(0,0,0,.18);z-index:60}
 .fab svg{width:34px;height:34px}
 
+
+/* video */
+.vid-sec{padding:72px 0 0}
+.vid-frame{position:relative;background:var(--ink);border:3px solid var(--ink);border-radius:28px;box-shadow:12px 12px 0 var(--yellow),12px 12px 0 3px var(--ink);overflow:hidden;aspect-ratio:16/9}
+.vid-frame video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.unmute{position:absolute;top:18px;inset-inline-start:18px;display:flex;align-items:center;gap:10px;background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;padding:10px 16px;font:700 14px var(--body);cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.unmute:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
+.unmute.hide{display:none}
+@media (max-width:640px){.vid-sec{padding:52px 0 0}.vid-frame{border-radius:18px;box-shadow:8px 8px 0 var(--yellow),8px 8px 0 3px var(--ink)}.unmute{top:10px;inset-inline-start:10px;padding:7px 11px;font-size:12.5px}}
+
 /* responsive */
 @media (max-width:980px){
   .hero .wrap,.feature,.pricing{grid-template-columns:1fr}
@@ -283,6 +293,20 @@ footer small{font:500 13px var(--mono)}
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="vid-sec" id="video">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i="vEyebrow">Watch it in action</div>
+      <h2 data-i="vTitle">See WhatsApp + ChatGPT in 75 seconds.</h2>
+    </div>
+    <div class="vid-frame">
+      <video id="demoVid" src="assets/video/watsin-mcp.mp4" poster="assets/video/watsin-mcp-poster.jpg" muted autoplay loop playsinline controls preload="metadata"></video>
+      <button class="unmute" id="unmuteBtn" type="button">🔊 <span data-i="unmute">Tap for sound</span></button>
     </div>
   </div>
 </section>
@@ -476,6 +500,7 @@ footer small{font:500 13px var(--mono)}
 
 <script>
 const AR = {
+  vEyebrow:"شوفه وهو شغّال", vTitle:"واتساب + ChatGPT خلال 75 ثانية.", unmute:"اضغط للصوت",
   nav1:"أمثلة", nav2:"المجموعات يومياً", nav3:"كيف يعمل", nav4:"الأسعار",
   startFree:"ابدأ مجاناً",
   heroEyebrow:"موصّل ChatGPT / Claude · واتساب QR",
@@ -552,6 +577,12 @@ function setLang(l){
 }
 document.getElementById('langBtn').addEventListener('click', () => setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'));
 
+
+
+const vid=document.getElementById('demoVid'), ub=document.getElementById('unmuteBtn');
+vid.muted=true;
+ub.addEventListener('click',()=>{ vid.muted=false; vid.currentTime=0; vid.play().catch(()=>{}); ub.classList.add('hide'); });
+vid.addEventListener('volumechange',()=>ub.classList.toggle('hide',!vid.muted));
 
 let start = 'ar';
 const q = new URLSearchParams(location.search).get('lang');
