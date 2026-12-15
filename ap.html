@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Advanced Prompting Lab | Ahmad Muhanna</title>
+<meta name="description" content="Copy-and-paste practice prompts for the Advanced Prompting exercise.">
+<link rel="canonical" href="https://www.ahmadmuhanna.com/ap.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600&family=Funnel+Sans:wght@400;500;600&display=swap">
+<script>(function(e){var t;try{t=localStorage.getItem("am-theme")}catch(n){}if(t!="light"&&t!="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";e.setAttribute("data-theme",t)})(document.documentElement)</script>
+<style>
+:root{color-scheme:dark;--bg:#111214;--raised:#18191c;--sunken:#0b0c0d;--line:#2b2d31;--line-2:#3d4046;--ink:#eceae4;--ink-2:#b2b0a9;--ink-3:#8c8a84;--signal:#ffa41b;--signal-h:#ffb547;--on-signal:#111214;--signal-ink:#ffa41b;--sel:rgb(255 164 27/.3);
+--disp:"Funnel Display",system-ui,sans-serif;--text:"Funnel Sans",system-ui,sans-serif;--pad:clamp(1rem,.55rem + 2vw,2.5rem);--ease:cubic-bezier(.16,1,.3,1)}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f1ea;--raised:#fcfbf8;--sunken:#ece8df;--line:#dcd6ca;--line-2:#c3bcae;--ink:#1b1a17;--ink-2:#48453f;--ink-3:#66625a;--signal-h:#f59a0c;--on-signal:#1b1a17;--signal-ink:#8f5100;--sel:rgb(255 164 27/.34)}
+*,*::before,*::after{box-sizing:border-box}*{margin:0}
+html{background:var(--bg);scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:var(--sel)}
+:focus-visible{outline:2px solid var(--signal-ink);outline-offset:3px;border-radius:4px}
+h1,h2{font-family:var(--disp);font-weight:600}
+h1{font-size:clamp(2.375rem,1.45rem + 3.9vw,4.75rem);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:calc(1320px + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:600 1.1875rem/1 var(--disp);letter-spacing:-.02em;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.theme{display:inline-flex;gap:2px;padding:3px;min-height:44px;align-items:center;background:none;border:1px solid var(--line-2);border-radius:6px}
+.theme:hover{border-color:var(--ink-2)}
+.theme svg{box-sizing:content-box;width:16px;height:16px;padding:9px 6px;border-radius:4px;color:var(--ink-3)}
+svg{display:block}.theme svg,.plus{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .moon,[data-theme="light"] .sun{background:var(--ink);color:var(--bg)!important}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+.intro{padding-block:clamp(2.5rem,6vw,5.5rem) clamp(2rem,4vw,4rem)}
+.lead{font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);color:var(--ink-2);margin-top:1.25rem;max-width:34em;text-wrap:pretty}
+.qr{display:flex;gap:1.25rem;align-items:center;padding-block:2.5rem}
+.qr__code{flex:none;width:152px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.qr p{font-weight:600}.qr a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);font-size:.9375rem;text-underline-offset:.28em;text-decoration-color:var(--signal-ink)}
+.qr a:hover{color:var(--ink)}
+.row{border-top:1px solid var(--line)}.row:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem 1rem;padding:1.25rem 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h2{font-size:clamp(1.875rem,1.3rem + 2.4vw,3.5rem);line-height:1.1;letter-spacing:-.03em}
+.row__d{grid-row:2;color:var(--ink-2)}
+.plus{grid-column:2;grid-row:1/3;width:26px;height:26px;color:var(--ink-3);transition:transform .28s var(--ease)}
+summary:hover .plus{color:var(--ink)}[open]>summary .plus{transform:rotate(45deg);color:var(--signal-ink)}
+.body{padding:.25rem 0 2.5rem;display:grid;gap:1rem;max-width:900px}
+.block{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,2.4vw,1.5rem)}
+.block__h{display:flex;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+h3{font-size:.9375rem;line-height:1.4;font-weight:600;color:var(--ink-2)}
+.text{overflow-wrap:anywhere;max-width:68ch}
+.btn{flex:none;min-height:48px;padding:0 1.375rem;border-radius:10px;border:1.5px solid transparent;font-weight:600;font-size:1rem;background:none;transition:background-color .18s var(--ease),border-color .18s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn--1{background:var(--signal);color:var(--on-signal)}.btn--1:hover{background:var(--signal-h)}
+.btn--2{border-color:color-mix(in srgb,var(--ink) 55%,transparent);min-width:104px;min-height:44px}.btn--2:hover{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+footer{margin-top:3rem;border-top:1px solid var(--line);color:var(--ink-3);font-size:.875rem;padding-block:1.5rem}
+@media(min-width:768px){
+main{grid-template-columns:minmax(0,1fr) auto;column-gap:4rem}
+.intro{grid-column:1;grid-row:1;align-self:center}.qr{grid-column:2;grid-row:1;flex-direction:column;align-items:flex-start;gap:.75rem;align-self:center}
+.qr__code{width:clamp(210px,20vw,270px)}.list{grid-column:1/3}
+summary{grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;padding:1.375rem .25rem}
+.row__d{grid-row:1;grid-column:2;font-size:1.125rem}.plus{grid-column:3;grid-row:1}
+.body{max-width:none;padding-bottom:3rem}.btn--1{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://www.ahmadmuhanna.com/?lang=en">Ahmad Muhanna</a>
+<button class="theme" type="button" aria-label="Light mode" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<h1>Advanced Prompting Lab</h1>
+<p class="lead">Open your name, then copy each part into your AI chat. Your scenario data is fictional, so you can use it freely when the AI interviews you.</p>
+</div>
+<div class="list">
+<details class="row" id="andy"><summary><h2>Andy</h2><span class="row__d">Marketplace prototype</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+<div class="body">
+<section class="block"><div class="block__h"><h3>Your practice scenario (fictional data)</h3><button class="btn btn--2" type="button" data-copy="andy-s" aria-label="Copy: Your practice scenario (fictional data)"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="andy-s">A local makers marketplace with 8 demo products. Categories: crafts, food, fashion. Sample prices USD 15, 22, 35, 48, 60, 75, 90, 120. Buyer flow: search, product page, cart, checkout mockup. No real payments or personal data.</p></section>
+<section class="block"><div class="block__h"><h3>Step 1 — Basic prompt</h3><button class="btn btn--2" type="button" data-copy="andy-1" aria-label="Copy: Step 1 — Basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="andy-1">Help me build an online marketplace.</p></section>
+<section class="block"><div class="block__h"><h3>Step 2 — Add this interview instruction after your basic prompt</h3><button class="btn btn--2" type="button" data-copy="andy-2" aria-label="Copy: Step 2 — Add this interview instruction after your basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="andy-2">interview me to improve this request using the seven elements of advanced prompting: Role, Objective, Context, Instructions, Constraints, Output Format, and Success Criteria. Ask one clear question at a time, wait for my answer, and cover all seven elements with the minimum number of questions.</p></section>
+<button class="btn btn--1" type="button" data-copy="andy-1 andy-2"><span aria-live="polite">Copy Steps 1 and 2 together</span></button>
+</div></details>
+<details class="row" id="emmanuel"><summary><h2>Emmanuel</h2><span class="row__d">Procurement plan, budget and value for money</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+<div class="body">
+<section class="block"><div class="block__h"><h3>Your practice scenario (fictional data)</h3><button class="btn btn--2" type="button" data-copy="emmanuel-s" aria-label="Copy: Your practice scenario (fictional data)"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="emmanuel-s">Fictional procurement plan: IT devices budget USD 40,000, quote 43,500; furniture budget 25,000, quote 22,000; field equipment budget 35,000, quote 36,800. Planned total USD 100,000. Alternative field equipment quote USD 34,900 with 30-day delivery versus 14 days for the original.</p></section>
+<section class="block"><div class="block__h"><h3>Step 1 — Basic prompt</h3><button class="btn btn--2" type="button" data-copy="emmanuel-1" aria-label="Copy: Step 1 — Basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="emmanuel-1">Analyze my procurement budget and recommend improvements.</p></section>
+<section class="block"><div class="block__h"><h3>Step 2 — Add this interview instruction after your basic prompt</h3><button class="btn btn--2" type="button" data-copy="emmanuel-2" aria-label="Copy: Step 2 — Add this interview instruction after your basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="emmanuel-2">Interview me to improve this request using the seven elements of advanced prompting: Role, Objective, Context, Instructions, Constraints, Output Format, and Success Criteria. Ask one clear question at a time, wait for my answer, and cover all seven elements with the minimum number of questions.</p></section>
+<button class="btn btn--1" type="button" data-copy="emmanuel-1 emmanuel-2"><span aria-live="polite">Copy Steps 1 and 2 together</span></button>
+</div></details>
+<details class="row" id="george"><summary><h2>George</h2><span class="row__d">Communications strategy and creative brief</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+<div class="body">
+<section class="block"><div class="block__h"><h3>Your practice scenario (fictional data)</h3><button class="btn btn--2" type="button" data-copy="george-s" aria-label="Copy: Your practice scenario (fictional data)"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="george-s">A fictional regulator launches an online licensing portal in 60 days. Audiences: businesses, citizens, staff, media. Fictional baseline awareness 25%; target awareness 65% after 90 days. Budget USD 18,000. Channels: website, email, social, stakeholder briefing.</p></section>
+<section class="block"><div class="block__h"><h3>Step 1 — Basic prompt</h3><button class="btn btn--2" type="button" data-copy="george-1" aria-label="Copy: Step 1 — Basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="george-1">Create a communication strategy for launching a new digital service.</p></section>
+<section class="block"><div class="block__h"><h3>Step 2 — Add this interview instruction after your basic prompt</h3><button class="btn btn--2" type="button" data-copy="george-2" aria-label="Copy: Step 2 — Add this interview instruction after your basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="george-2">Interview me to improve this request using the seven elements of advanced prompting: Role, Objective, Context, Instructions, Constraints, Output Format, and Success Criteria. Ask one clear question at a time, wait for my answer, and cover all seven elements with the minimum number of questions</p></section>
+<button class="btn btn--1" type="button" data-copy="george-1 george-2"><span aria-live="polite">Copy Steps 1 and 2 together</span></button>
+</div></details>
+<details class="row" id="melissa"><summary><h2>Melissa</h2><span class="row__d">Technical specifications and supplier evaluation</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+<div class="body">
+<section class="block"><div class="block__h"><h3>Your practice scenario (fictional data)</h3><button class="btn btn--2" type="button" data-copy="melissa-s" aria-label="Copy: Your practice scenario (fictional data)"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="melissa-s">Fictional procurement of 200 safety knives. Supplier A: USD 8.50/unit, delivery 10 days, warranty 12 months, retractable blade yes. B: USD 7.90, delivery 18 days, warranty 6 months, retractable blade yes. C: USD 9.10, delivery 7 days, warranty 24 months, retractable blade yes. Training assumptions only; no certifications verified.</p></section>
+<section class="block"><div class="block__h"><h3>Step 1 — Basic prompt</h3><button class="btn btn--2" type="button" data-copy="melissa-1" aria-label="Copy: Step 1 — Basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="melissa-1">Create technical specifications for purchasing safety knives.</p></section>
+<section class="block"><div class="block__h"><h3>Step 2 — Add this interview instruction after your basic prompt</h3><button class="btn btn--2" type="button" data-copy="melissa-2" aria-label="Copy: Step 2 — Add this interview instruction after your basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="melissa-2">interview me to improve this request using the seven elements of advanced prompting: Role, Objective, Context, Instructions, Constraints, Output Format, and Success Criteria. Ask one clear question at a time, wait for my answer, and cover all seven elements with the minimum number of questions.</p></section>
+<button class="btn btn--1" type="button" data-copy="melissa-1 melissa-2"><span aria-live="polite">Copy Steps 1 and 2 together</span></button>
+</div></details>
+<details class="row" id="raj"><summary><h2>Raj</h2><span class="row__d">Training trends and course portfolio</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+<div class="body">
+<section class="block"><div class="block__h"><h3>Your practice scenario (fictional data)</h3><button class="btn btn--2" type="button" data-copy="raj-s" aria-label="Copy: Your practice scenario (fictional data)"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="raj-s">Fictional training provider plans next-year catalogue. Audience: senior executives and public-sector leaders. Current courses: AI 18 cohorts, ESG 12, leadership 10, cybersecurity 7. Survey interests from 40 fictional responses: AI governance 24, AI agents 22, ESG reporting 15, digital transformation 19. Marketing budget USD 12,000.</p></section>
+<section class="block"><div class="block__h"><h3>Step 1 — Basic prompt</h3><button class="btn btn--2" type="button" data-copy="raj-1" aria-label="Copy: Step 1 — Basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="raj-1">Suggest new corporate training courses.</p></section>
+<section class="block"><div class="block__h"><h3>Step 2 — Add this interview instruction after your basic prompt</h3><button class="btn btn--2" type="button" data-copy="raj-2" aria-label="Copy: Step 2 — Add this interview instruction after your basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="raj-2">interview me to improve this request using the seven elements of advanced prompting: Role, Objective, Context, Instructions, Constraints, Output Format, and Success Criteria. Ask one clear question at a time, wait for my answer, and cover all seven elements with the minimum number of questions.</p></section>
+<button class="btn btn--1" type="button" data-copy="raj-1 raj-2"><span aria-live="polite">Copy Steps 1 and 2 together</span></button>
+</div></details>
+<details class="row" id="samuel"><summary><h2>Samuel</h2><span class="row__d">Inventory risk and operational analysis</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+<div class="body">
+<section class="block"><div class="block__h"><h3>Your practice scenario (fictional data)</h3><button class="btn btn--2" type="button" data-copy="samuel-s" aria-label="Copy: Your practice scenario (fictional data)"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="samuel-s">Fictional warehouse sample: Gloves stock 18/reorder 30/unit cost 8; Filters 120/reorder 40/cost 12; Safety signs 9/reorder 25/cost 15; Printer paper 70/reorder 50/cost 5; Masks 14/reorder 20/cost 3; Cleaning liquid 85/reorder 35/cost 11. Last movement days ago: 8,120,14,32,7,95 respectively. Last fumigation 1 October; next due date not specified.</p></section>
+<section class="block"><div class="block__h"><h3>Step 1 — Basic prompt</h3><button class="btn btn--2" type="button" data-copy="samuel-1" aria-label="Copy: Step 1 — Basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="samuel-1">Analyze my inventory and tell me what needs attention.</p></section>
+<section class="block"><div class="block__h"><h3>Step 2 — Add this interview instruction after your basic prompt</h3><button class="btn btn--2" type="button" data-copy="samuel-2" aria-label="Copy: Step 2 — Add this interview instruction after your basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="samuel-2">interview me to improve this request using the seven elements of advanced prompting: Role, Objective, Context, Instructions, Constraints, Output Format, and Success Criteria. Ask one clear question at a time, wait for my answer, and cover all seven elements with the minimum number of questions.</p></section>
+<button class="btn btn--1" type="button" data-copy="samuel-1 samuel-2"><span aria-live="polite">Copy Steps 1 and 2 together</span></button>
+</div></details>
+<details class="row" id="zainab"><summary><h2>Zainab</h2><span class="row__d">Protocol meeting and executive reporting</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+<div class="body">
+<section class="block"><div class="block__h"><h3>Your practice scenario (fictional data)</h3><button class="btn btn--2" type="button" data-copy="zainab-s" aria-label="Copy: Your practice scenario (fictional data)"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="zainab-s">Fictional regional delegation visit on 20 January. 12 guests, 4 VIPs, 3 sessions: welcome 09:00, technical briefing 10:00, signing 11:30. Notes: venue confirmation pending; interpreter needed; two speakers not confirmed; briefing pack due 3 days before visit.</p></section>
+<section class="block"><div class="block__h"><h3>Step 1 — Basic prompt</h3><button class="btn btn--2" type="button" data-copy="zainab-1" aria-label="Copy: Step 1 — Basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="zainab-1">Write a professional report about an official meeting.</p></section>
+<section class="block"><div class="block__h"><h3>Step 2 — Add this interview instruction after your basic prompt</h3><button class="btn btn--2" type="button" data-copy="zainab-2" aria-label="Copy: Step 2 — Add this interview instruction after your basic prompt"><span aria-live="polite">Copy</span></button></div>
+<p class="text" id="zainab-2">interview me to improve this request using the seven elements of advanced prompting: Role, Objective, Context, Instructions, Constraints, Output Format, and Success Criteria. Ask one clear question at a time, wait for my answer, and cover all seven elements with the minimum number of questions.</p></section>
+<button class="btn btn--1" type="button" data-copy="zainab-1 zainab-2"><span aria-live="polite">Copy Steps 1 and 2 together</span></button>
+</div></details>
+</div>
+<aside class="qr" aria-label="Share this page">
+<div class="qr__code"><svg role="img" aria-label="QR code that opens this page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#111214" d="M4 4.5h7m7 0h1m1 0h4m2 0h7m-29 1h1m5 0h1m1 0h3m2 0h1m1 0h1m2 0h2m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m3 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m4 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h5m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h4m1 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m3 0h5m-20 1h1m1 0h1m1 0h1m1 0h1m8 0h4m1 0h1m3 0h1m2 0h1m-26 1h2m4 0h2m1 0h1m1 0h1m2 0h1m3 0h3m2 0h1m2 0h1m-29 1h2m4 0h1m1 0h3m3 0h1m1 0h2m2 0h1m1 0h1m3 0h3m-25 1h2m2 0h1m1 0h8m1 0h1m4 0h1m2 0h1m-27 1h2m2 0h6m3 0h1m2 0h1m1 0h4m2 0h1m1 0h2m-25 1h2m2 0h1m1 0h2m2 0h1m1 0h2m2 0h4m1 0h1m2 0h1m-29 1h1m1 0h1m3 0h1m4 0h1m1 0h1m2 0h3m4 0h1m1 0h1m1 0h2m-28 1h1m1 0h1m1 0h1m3 0h1m1 0h1m3 0h1m1 0h5m3 0h1m1 0h1m-26 1h6m2 0h2m3 0h3m3 0h3m1 0h1m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h1m2 0h1m2 0h1m3 0h3m2 0h2m1 0h1m-29 1h1m2 0h1m2 0h3m1 0h2m2 0h1m1 0h2m3 0h1m1 0h1m3 0h2m-28 1h1m1 0h3m5 0h4m1 0h5m4 0h1m1 0h1m-28 1h1m2 0h1m1 0h2m2 0h4m1 0h4m1 0h6m-17 1h3m3 0h1m4 0h2m3 0h1m1 0h3m-29 1h7m3 0h1m1 0h2m2 0h1m2 0h2m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m2 0h1m1 0h1m3 0h1m1 0h2m1 0h1m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m5 0h1m3 0h1m2 0h1m4 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h2m2 0h3m2 0h1m-29 1h1m5 0h1m2 0h1m1 0h5m1 0h5m2 0h1m2 0h1m-28 1h7m1 0h1m1 0h3m3 0h2m1 0h7m1 0h2"/></svg>
+</div>
+<div><p>Scan to open this page</p><a href="ap-qr.png" download="ap-qr.png">Download the QR code</a></div>
+</aside>
+</main>
+<footer><div class="wrap">© 2026 Ahmad Muhanna</div></footer>
+<script>
+(function(){
+var root=document.documentElement,tb=document.querySelector('.theme');
+function sync(){tb.setAttribute('aria-pressed',root.dataset.theme==='light')}sync();
+tb.addEventListener('click',function(){var t=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=t;try{localStorage.setItem('am-theme',t)}catch(e){}sync()});
+function fallback(t){var a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok?Promise.resolve():Promise.reject()}
+function copy(t){return navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(t).catch(function(){return fallback(t)}):fallback(t)}
+document.querySelectorAll('[data-copy]').forEach(function(b){var s=b.querySelector('span'),old=s.textContent,tm;
+b.addEventListener('click',function(){
+var t=b.dataset.copy.split(' ').map(function(i){return document.getElementById(i).textContent}).join('\n\n');
+copy(t).then(function(){b.classList.add('done');s.textContent='Copied'},function(){s.textContent='Select the text to copy'}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.classList.remove('done');s.textContent=old},1800)})})});
+function hash(){var d=location.hash&&document.getElementById(location.hash.slice(1).toLowerCase());if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+addEventListener('hashchange',hash);hash();
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+})();
+</script>
+</body>
+</html>
