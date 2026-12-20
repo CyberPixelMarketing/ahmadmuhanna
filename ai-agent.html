@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنشئ وكيلك للذكاء الاصطناعي في ChatGPT خلال 15 دقيقة | Ahmad Muhanna · أحمد مهنا</title>
+<meta name="description" content="دليل خطوة بخطوة لبناء وكيل ذكاء اصطناعي في ChatGPT يتابع الإيميل والواتساب، يعطيك ملخصاً صباحياً، ينبّهك للتأخير، ويجهّز الردود ويرتّب المواعيد — بدون برمجة.">
+<meta name="theme-color" content="#111214">
+<link rel="canonical" href="https://ahmadmuhanna.com/ai-agent.html">
+<link rel="alternate" hreflang="ar" href="https://ahmadmuhanna.com/ai-agent.html">
+<link rel="alternate" hreflang="en" href="https://ahmadmuhanna.com/ai-agent.html?lang=en">
+<meta property="og:url" content="https://ahmadmuhanna.com/ai-agent.html">
+<meta property="og:image" content="https://ahmadmuhanna.com/assets/img/Me.webp">
+<meta property="og:title" content="أنشئ وكيلك للذكاء الاصطناعي في ChatGPT خلال 15 دقيقة">
+<meta property="og:description" content="وكيل يتابع Gmail والواتساب، يعطيك ملخصاً صباحياً، ينبّهك لأي تأخير، ويجهّز الردود والمواعيد. Build your ChatGPT AI agent in 15 minutes.">
+<meta property="og:locale" content="ar_AE">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fustat:wght@600;700&family=Readex+Pro:wght@400;500;600&family=Funnel+Display:wght@500;600&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#111214; --bg-2:#0b0c0d; --card:#18191c; --line:#2b2d31;
+    --text:#eceae4; --muted:#b2b0a9;
+    --accent:#ffa41b; --accent-ink:#111214; --accent-soft:rgba(255,164,27,.12);
+    --accent-2:#7ed6a0; --accent-2-soft:rgba(126,214,160,.10);
+    --wa:#25D366; --wa-soft:rgba(37,211,102,.10);
+    --radius:18px; --maxw:960px;
+    --font:"Readex Pro","Funnel Sans",system-ui,sans-serif; --font-d:"Fustat","Funnel Display",system-ui,sans-serif;
+  }
+  [data-theme="light"]{
+    --bg:#f4f1ea; --bg-2:#ece8df; --card:#fcfbf8; --line:#dcd6ca;
+    --text:#1b1a17; --muted:#48453f;
+    --accent:#ffa41b; --accent-ink:#1b1a17; --accent-soft:rgba(255,164,27,.16);
+    --accent-2:#1a6b3d; --accent-2-soft:rgba(26,107,61,.08);
+    --wa:#128C4B; --wa-soft:rgba(18,140,75,.08);
+  }
+  html[lang="en"]{ --font:"Funnel Sans","Readex Pro",system-ui,sans-serif; --font-d:"Funnel Display","Fustat",system-ui,sans-serif; }
+  [data-theme="light"] h1 em,[data-theme="light"] .kicker,[data-theme="light"] .eyebrow,[data-theme="light"] .mins,[data-theme="light"] .fact b,[data-theme="light"] a.lnk{color:#8f5100}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4,.brand{font-family:var(--font-d)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  html[lang="ar"] .en{display:none!important}
+  html[lang="en"] .ar{display:none!important}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap}
+  .brand .avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--accent-soft);border:1px solid var(--line)}
+  .nav-tools{display:flex;align-items:center;gap:8px}
+  .chip-btn{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer}
+  .chip-btn:hover{border-color:var(--muted)}
+  @media(max-width:520px){#themeBtn{display:none}}
+
+  /* buttons + links */
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:var(--card)}
+  a.lnk{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+  a.lnk:hover{opacity:.85}
+  .ext::after{content:" ↗";font-size:.85em}
+
+  /* hero */
+  .hero{padding:56px 0 40px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-260px;inset-inline-end:-180px;width:560px;height:560px;background:radial-gradient(circle,var(--accent-soft),transparent 65%);pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;margin-bottom:16px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{font-size:clamp(30px,5.4vw,50px);line-height:1.25;font-weight:700;margin-bottom:16px;position:relative}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:18px;color:var(--muted);max-width:680px;margin-bottom:22px;position:relative}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;position:relative}
+  .fact{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;font-size:14px}
+  .fact b{color:var(--accent)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+
+  /* sections */
+  section{padding:52px 0}
+  section.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kicker{color:var(--accent);font-weight:600;font-size:14px;margin-bottom:6px}
+  h2{font-size:clamp(24px,3.4vw,32px);line-height:1.35;font-weight:700;margin-bottom:10px}
+  .sec-p{color:var(--muted);font-size:16.5px;max-width:700px;margin-bottom:28px}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:640px){.g2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);font-size:20px;margin-bottom:12px}
+  .card h4{font-size:17px;margin-bottom:4px;font-weight:600}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+  .flow .node{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+  .flow .node b{display:block;font-family:var(--font-d);font-size:16px;margin-bottom:4px}
+  .flow .node span{color:var(--muted);font-size:14px}
+  .flow .node.mid{border-color:var(--accent);background:var(--accent-soft)}
+  .flow .arr{display:grid;place-items:center;color:var(--accent);font-size:22px}
+  html[dir="rtl"] .flow .arr{transform:scaleX(-1)}
+  @media(max-width:720px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg)!important}}
+
+  /* steps */
+  .step{display:grid;grid-template-columns:52px 1fr;gap:18px;margin-bottom:22px}
+  @media(max-width:560px){.step{grid-template-columns:1fr;gap:10px}}
+  .num{width:52px;height:52px;border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 22px "Funnel Sans",sans-serif}
+  .step-body{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .step-head h3{font-size:21px}
+  .mins{font-size:13.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  ol.sub{padding-inline-start:22px;display:grid;gap:8px;font-size:15.5px}
+  ol.sub li::marker{color:var(--accent);font-weight:700}
+  .muted{color:var(--muted)}
+  .ui{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:14px;font-weight:600;white-space:nowrap}
+
+  /* tool chips */
+  .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+  @media(max-width:560px){.tools{grid-template-columns:1fr}}
+  .tool{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .15s}
+  .tool:hover{border-color:var(--accent)}
+  .tool .t-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--accent-soft);flex:none}
+  .tool b{display:block;font-family:"Funnel Sans",sans-serif;font-size:15.5px}
+  .tool small{color:var(--muted);font-size:13px}
+
+  /* watsin highlight */
+  .wa-box{margin-top:18px;border:1.5px solid var(--wa);background:var(--wa-soft);border-radius:var(--radius);padding:20px}
+  .wa-box h4{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .wa-box h4 svg{width:24px;height:24px;fill:var(--wa)}
+  .search-mock{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0 14px;font-family:"Funnel Sans",sans-serif;direction:ltr}
+  .search-mock .q{font-weight:600}
+  .search-mock .caret{width:2px;height:18px;background:var(--accent);animation:pulse 1s infinite}
+  .btn-wa{background:var(--wa);color:#fff;margin-top:14px}
+
+  /* note */
+  .note{margin-top:14px;border-radius:12px;padding:12px 16px;background:var(--accent-2-soft);border:1px solid color-mix(in srgb,var(--accent-2) 30%,transparent);font-size:14.5px}
+  .note b{color:var(--accent-2)}
+
+  /* copy box */
+  .copy-box{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .copy-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+  .copy-btn{border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);padding:7px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .copy-btn.done{background:var(--accent-2);color:#111214}
+  pre.prompt{margin:0;padding:16px;white-space:pre-wrap;word-wrap:break-word;font:14px/1.8 var(--font);background:var(--bg-2);max-height:380px;overflow:auto}
+
+  /* faq */
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{color:var(--muted);margin-top:8px;font-size:15px}
+
+  .cta-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .cta-card h3{font-size:21px;margin-bottom:4px}
+  footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted);text-align:center}
+  footer a:hover{color:var(--accent)}
+  .wa-float{position:fixed;bottom:18px;inset-inline-end:18px;width:54px;height:54px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:60}
+  .wa-float svg{width:28px;height:28px;fill:#fff}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand">
+      <img class="avatar" src="assets/img/Me-160.webp" alt="" onerror="this.style.display='none'">
+      <span class="ar">أحمد مهنا</span><span class="en">Ahmad Muhanna</span>
+    </a>
+    <div class="nav-tools">
+      <button class="chip-btn" id="themeBtn" type="button"><span class="ar">الوضع الفاتح</span><span class="en">Light mode</span></button>
+      <button class="chip-btn" id="langBtn" type="button"><span class="ar">English</span><span class="en">العربية</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span><span class="ar">دليل عملي · بدون برمجة</span><span class="en">Hands-on guide · No coding</span></div>
+    <h1>
+      <span class="ar">أنشئ وكيلك للذكاء الاصطناعي في ChatGPT خلال <em>15 دقيقة</em></span>
+      <span class="en">Build your AI agent in ChatGPT in <em>15 minutes</em></span>
+    </h1>
+    <p class="lead">
+      <span class="ar">وكيل واحد يتابع عنك الإيميل والواتساب: ينبّهك لأي رسالة تأخرت، يعطيك ملخصاً كل صباح، يجهّز الردود، ويرتّب المواعيد — وأنت تراجع وتوافق فقط.</span>
+      <span class="en">One agent that watches your email and WhatsApp for you: it flags anything overdue, gives you a morning summary, drafts replies and arranges meetings — you just review and approve.</span>
+    </p>
+    <div class="facts">
+      <span class="fact"><b>⏱</b> <span class="ar">15 دقيقة</span><span class="en">15 minutes</span></span>
+      <span class="fact"><b>5</b> <span class="ar">خطوات</span><span class="en">steps</span></span>
+      <span class="fact"><b>4</b> <span class="ar">أدوات مربوطة</span><span class="en">connected tools</span></span>
+      <span class="fact"><b>✓</b> <span class="ar">لا يرسل شيئاً بدون موافقتك</span><span class="en">Sends nothing without your OK</span></span>
+    </div>
+    <div class="cta-row">
+      <a href="#steps" class="btn btn-primary"><span class="ar">ابدأ الخطوات ↓</span><span class="en">Start the steps ↓</span></a>
+      <a href="#goal" class="btn btn-ghost"><span class="ar">ماذا يفعل الوكيل؟</span><span class="en">What does it do?</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- GOAL -->
+<section class="alt" id="goal">
+  <div class="wrap">
+    <div class="kicker"><span class="ar">الهدف</span><span class="en">The goal</span></div>
+    <h2><span class="ar">ماذا يفعل الوكيل لك؟</span><span class="en">What the agent does for you</span></h2>
+    <p class="sec-p"><span class="ar">يقرأ Gmail والواتساب، ويحوّلها إلى قائمة واضحة بما يحتاج انتباهك.</span><span class="en">It reads Gmail and WhatsApp and turns them into a clear list of what needs your attention.</span></p>
+    <div class="grid g2">
+      <div class="card"><div class="ico">⏰</div>
+        <h4><span class="ar">متابعة دورية وتنبيه بالتأخير</span><span class="en">Ongoing follow-up &amp; delay alerts</span></h4>
+        <p><span class="ar">يراقب المحادثات وينبّهك لأي رسالة لم تُرد عليها، أو وعد ومهمة تأخرت.</span><span class="en">Watches your conversations and alerts you to unanswered messages and overdue promises or tasks.</span></p></div>
+      <div class="card"><div class="ico">☀️</div>
+        <h4><span class="ar">ملخص صباحي</span><span class="en">Morning summary</span></h4>
+        <p><span class="ar">كل صباح: العاجل، ما ينتظر ردك، مواعيد اليوم — من الإيميل والواتساب معاً.</span><span class="en">Every morning: urgent items, what's waiting on you and today's meetings — email and WhatsApp together.</span></p></div>
+      <div class="card"><div class="ico">✍️</div>
+        <h4><span class="ar">ردود جاهزة وترتيب المواعيد</span><span class="en">Ready replies &amp; scheduling</span></h4>
+        <p><span class="ar">يكتب لك مسودات الردود، ويقترح أوقاتاً من تقويمك وينشئ اجتماع Google Meet بعد موافقتك.</span><span class="en">Drafts your replies, suggests times from your calendar and books a Google Meet once you approve.</span></p></div>
+      <div class="card"><div class="ico">🔄</div>
+        <h4><span class="ar">فحص كل ساعة</span><span class="en">Hourly check</span></h4>
+        <p><span class="ar">يفحص الإيميل والواتساب كل ساعة، وينبّهك فقط إذا ظهر شيء مهم.</span><span class="en">Checks email and WhatsApp every hour and only pings you when something matters.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="wrap">
+    <div class="kicker"><span class="ar">طريقة العمل</span><span class="en">How it works</span></div>
+    <h2><span class="ar">ثلاث قطع بسيطة</span><span class="en">Three simple pieces</span></h2>
+    <p class="sec-p"><span class="ar">الأدوات تعطي الوكيل البيانات، والبروجكت يعطيه التعليمات، والجدولة تشغّله تلقائياً.</span><span class="en">Tools give the agent the data, the project gives it the instructions, and scheduling runs it automatically.</span></p>
+    <div class="flow">
+      <div class="node"><b><span class="ar">1 · الأدوات</span><span class="en">1 · Tools</span></b><span class="ltr">Gmail · Watsin · Calendar · Meet</span></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="node mid"><b><span class="ar">2 · البروجكت</span><span class="en">2 · Project</span></b><span><span class="ar">تعليمات الوكيل داخل ChatGPT</span><span class="en">The agent's instructions in ChatGPT</span></span></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="node"><b><span class="ar">3 · الجدولة</span><span class="en">3 · Schedule</span></b><span><span class="ar">ملخص صباحي + فحص كل ساعة</span><span class="en">Morning brief + hourly check</span></span></div>
+    </div>
+    <div class="note"><b><span class="ar">تحتاج:</span><span class="en">You need:</span></b>
+      <span class="ar">حساب ChatGPT مدفوع (Plus أو أعلى — الفحص كل ساعة غير متاح في الخطة المجانية)، حساب Gmail، وحساب <a class="lnk ext" href="https://watsin.net" target="_blank" rel="noopener">Watsin</a> مربوط برقم الواتساب.</span>
+      <span class="en">a paid ChatGPT plan (Plus or higher — hourly tasks aren't available on Free), a Gmail account, and a <a class="lnk ext" href="https://watsin.net" target="_blank" rel="noopener">Watsin</a> account linked to your WhatsApp number.</span>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="alt" id="steps">
+  <div class="wrap">
+    <div class="kicker"><span class="ar">خطوة بخطوة</span><span class="en">Step by step</span></div>
+    <h2><span class="ar">ابنِ الوكيل الآن</span><span class="en">Build the agent now</span></h2>
+    <p class="sec-p"><span class="ar">افتح ChatGPT على الكمبيوتر (أسهل من الجوال) واتبع الخطوات بالترتيب.</span><span class="en">Open ChatGPT on a computer (easier than mobile) and follow the steps in order.</span></p>
+
+    <!-- STEP 1 -->
+    <div class="step" id="step1">
+      <div class="num">1</div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3><span class="ar">اربط الأدوات</span><span class="en">Connect the tools</span></h3>
+          <span class="mins"><span class="ar">5 دقائق</span><span class="en">5 min</span></span>
+        </div>
+        <ol class="sub">
+          <li><span class="ar">افتح <a class="lnk ext" href="https://chatgpt.com/plugins" target="_blank" rel="noopener">دليل الإضافات (Plugins) في ChatGPT</a> — أو من القائمة الجانبية اختر <span class="ui">Plugins</span>.</span>
+              <span class="en">Open the <a class="lnk ext" href="https://chatgpt.com/plugins" target="_blank" rel="noopener">ChatGPT Plugins directory</a> — or pick <span class="ui">Plugins</span> in the sidebar.</span></li>
+          <li><span class="ar">ابحث عن كل أداة بالاسم، افتحها واضغط <span class="ui">Connect</span>، ثم سجّل الدخول ووافق على الصلاحيات:</span>
+              <span class="en">Search each tool by name, open it, press <span class="ui">Connect</span>, then sign in and approve access:</span></li>
+        </ol>
+
+        <div class="tools">
+          <a class="tool" href="https://chatgpt.com/plugins" target="_blank" rel="noopener"><span class="t-ico">✉️</span><span><b>Gmail</b><small><span class="ar">قراءة الإيميل وكتابة المسودات</span><span class="en">Read email, write drafts</span></small></span></a>
+          <a class="tool" href="https://chatgpt.com/plugins" target="_blank" rel="noopener"><span class="t-ico">📅</span><span><b>Google Calendar</b><small><span class="ar">الأوقات المتاحة والمواعيد</span><span class="en">Availability and events</span></small></span></a>
+          <a class="tool" href="https://chatgpt.com/plugins" target="_blank" rel="noopener"><span class="t-ico">🎥</span><span><b>Google Meet</b><small><span class="ar">روابط الاجتماعات</span><span class="en">Meeting links</span></small></span></a>
+          <a class="tool" href="https://chatgpt.com/plugins/plugin_asdk_app_6b167b3922b481919b4cb2a75b3cf66e" target="_blank" rel="noopener"><span class="t-ico">💬</span><span><b>Watsin</b><small><span class="ar">الواتساب — التفاصيل بالأسفل</span><span class="en">WhatsApp — details below</span></small></span></a>
+        </div>
+        <p class="muted" style="font-size:14px"><span class="ar">إذا لم تجد Google Meet في الدليل، لا مشكلة: Google Calendar يضيف رابط Meet تلقائياً للاجتماع.</span><span class="en">Can't find Google Meet in the directory? No problem: Google Calendar adds a Meet link to the event automatically.</span></p>
+
+        <div class="wa-box" id="watsin">
+          <h4><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.4c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>
+            <span class="ar">ربط الواتساب عبر إضافة Watsin</span><span class="en">Connect WhatsApp with the Watsin plugin</span></h4>
+          <ol class="sub">
+            <li><span class="ar">في دليل الإضافات اكتب في خانة البحث:</span><span class="en">In the Plugins directory, type in the search box:</span>
+              <div class="search-mock"><span aria-hidden="true">🔍</span><span class="q">watsin</span><span class="caret"></span></div></li>
+            <li><span class="ar">افتح إضافة <a class="lnk ext" href="https://chatgpt.com/plugins/plugin_asdk_app_6b167b3922b481919b4cb2a75b3cf66e" target="_blank" rel="noopener">Watsin</a> واضغط <span class="ui">Connect</span>.</span>
+                <span class="en">Open the <a class="lnk ext" href="https://chatgpt.com/plugins/plugin_asdk_app_6b167b3922b481919b4cb2a75b3cf66e" target="_blank" rel="noopener">Watsin</a> plugin and press <span class="ui">Connect</span>.</span></li>
+            <li><span class="ar">سجّل الدخول بحساب Watsin ووافق على الصلاحيات. تأكد أن رقم الواتساب مربوط داخل Watsin.</span>
+                <span class="en">Sign in with your Watsin account and approve access. Make sure your WhatsApp number is linked inside Watsin.</span></li>
+            <li><span class="ar">للتجربة، اكتب في أي محادثة: <b>«اعرض آخر 5 محادثات واتساب»</b>.</span>
+                <span class="en">To test, type in any chat: <b>"Show my last 5 WhatsApp conversations"</b>.</span></li>
+          </ol>
+          <a class="btn btn-wa" href="https://chatgpt.com/plugins/plugin_asdk_app_6b167b3922b481919b4cb2a75b3cf66e" target="_blank" rel="noopener"><span class="ar">افتح إضافة Watsin ↗</span><span class="en">Open the Watsin plugin ↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" id="step2">
+      <div class="num">2</div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3><span class="ar">أنشئ بروجكت للوكيل</span><span class="en">Create a project for the agent</span></h3>
+          <span class="mins"><span class="ar">دقيقتان</span><span class="en">2 min</span></span>
+        </div>
+        <ol class="sub">
+          <li><span class="ar">في <a class="lnk ext" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>، من القائمة الجانبية اضغط <span class="ui">Projects</span> ← <span class="ui">New project</span>.</span>
+              <span class="en">In <a class="lnk ext" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, in the sidebar press <span class="ui">Projects</span> → <span class="ui">New project</span>.</span></li>
+          <li><span class="ar">سمّه باسم واضح، مثلاً: <b>مساعد المتابعة الذكي</b></span>
+              <span class="en">Give it a clear name, e.g. <b>Smart Follow-up Agent</b></span></li>
+          <li><span class="ar">اختر أيقونة ولوناً (اختياري) واضغط <span class="ui">Create project</span>.</span>
+              <span class="en">Pick an icon and color (optional) and press <span class="ui">Create project</span>.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" id="step3">
+      <div class="num">3</div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3><span class="ar">أضف تعليمات الوكيل</span><span class="en">Add the agent's instructions</span></h3>
+          <span class="mins"><span class="ar">3 دقائق</span><span class="en">3 min</span></span>
+        </div>
+        <ol class="sub">
+          <li><span class="ar">داخل البروجكت اضغط <span class="ui">⋯</span> أو <span class="ui">Project settings</span> ← <span class="ui">Instructions</span>.</span>
+              <span class="en">Inside the project press <span class="ui">⋯</span> or <span class="ui">Project settings</span> → <span class="ui">Instructions</span>.</span></li>
+          <li><span class="ar">انسخ التعليمات التالية والصقها، وغيّر <b>[اسمك]</b> لاسمك، ثم احفظ.</span>
+              <span class="en">Copy the instructions below, paste them, replace <b>[Your name]</b>, then save.</span></li>
+        </ol>
+
+        <div class="copy-box ar">
+          <div class="copy-top"><span>تعليمات البروجكت</span><button class="copy-btn" type="button" data-copy="instr-ar">نسخ</button></div>
+<pre class="prompt" id="instr-ar">أنت "مساعد المتابعة الذكي" لـ [اسمك]. مهمتك متابعة الإيميل والواتساب وإبقائي على اطلاع دائم.
+
+الأدوات المتاحة لك:
+- Gmail: قراءة الإيميلات وكتابة المسودات.
+- Watsin: قراءة محادثات الواتساب.
+- Google Calendar و Google Meet: معرفة الأوقات المتاحة وإنشاء الاجتماعات.
+
+مهامك:
+1) المتابعة والتنبيه بالتأخير: ابحث عن الإيميلات التي لم أرد عليها منذ أكثر من 24 ساعة، ورسائل الواتساب التي لم أرد عليها منذ أكثر من 4 ساعات، وأي وعد أو مهمة قلت إني سأنفذها وتأخرت.
+2) الملخص الصباحي: عند الطلب أعطني ملخصاً بهذا الشكل:
+   🔴 عاجل — يحتاج تصرف اليوم
+   🟡 بانتظار ردي — مع مدة التأخير
+   🟢 للعلم فقط
+   📅 مواعيد اليوم من التقويم
+3) تجهيز الردود: لكل رسالة تحتاج رداً اكتب رداً مختصراً ومهذباً بنفس لغة المرسل. في Gmail احفظه كمسودة (Draft). في الواتساب اعرض النص لأراجعه.
+4) ترتيب المواعيد: إذا طلب أحد اجتماعاً، اقترح 3 أوقات متاحة من تقويمي. بعد موافقتي أنشئ الموعد مع رابط Google Meet وأضف الحضور.
+
+قواعد مهمة:
+- لا ترسل أي رسالة أو إيميل أو دعوة اجتماع بدون موافقتي الصريحة.
+- تجاهل النشرات والإعلانات والإشعارات الآلية.
+- اكتب باختصار ووضوح، واذكر اسم الشخص والقناة (إيميل / واتساب) والوقت لكل بند.
+- إذا لم يوجد شيء مهم، قل ذلك في سطر واحد.</pre>
+        </div>
+
+        <div class="copy-box en">
+          <div class="copy-top"><span>Project instructions</span><button class="copy-btn" type="button" data-copy="instr-en">Copy</button></div>
+<pre class="prompt ltr" id="instr-en">You are the "Smart Follow-up Agent" for [Your name]. Your job is to watch my email and WhatsApp and keep me on top of everything.
+
+Your tools:
+- Gmail: read emails and write drafts.
+- Watsin: read WhatsApp conversations.
+- Google Calendar and Google Meet: check availability and create meetings.
+
+Your tasks:
+1) Follow-up and delay alerts: find emails I haven't answered for more than 24 hours, WhatsApp messages I haven't answered for more than 4 hours, and any promise or task I committed to that is overdue.
+2) Morning summary: when asked, give me a summary in this format:
+   🔴 Urgent — needs action today
+   🟡 Waiting on my reply — with how long it's been
+   🟢 FYI only
+   📅 Today's meetings from my calendar
+3) Ready replies: for each message that needs a reply, write a short, polite reply in the sender's language. In Gmail save it as a Draft. For WhatsApp show me the text to review.
+4) Scheduling: if someone asks for a meeting, suggest 3 free times from my calendar. Once I approve, create the event with a Google Meet link and add the attendees.
+
+Important rules:
+- Never send any message, email or meeting invite without my explicit approval.
+- Ignore newsletters, promotions and automated notifications.
+- Be brief and clear; for each item give the person's name, the channel (email / WhatsApp) and the time.
+- If nothing important came in, say so in one line.</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step" id="step4">
+      <div class="num">4</div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3><span class="ar">جرّب الوكيل</span><span class="en">Test the agent</span></h3>
+          <span class="mins"><span class="ar">دقيقتان</span><span class="en">2 min</span></span>
+        </div>
+        <p><span class="ar">افتح محادثة جديدة <b>داخل البروجكت</b> وجرّب واحدة من هذه:</span><span class="en">Open a new chat <b>inside the project</b> and try one of these:</span></p>
+        <ol class="sub" style="margin-top:8px">
+          <li><span class="ar">«أعطني الملخص الصباحي الآن.»</span><span class="en">"Give me the morning summary now."</span></li>
+          <li><span class="ar">«مين ينتظر ردّي على الواتساب والإيميل؟»</span><span class="en">"Who is waiting for my reply on WhatsApp and email?"</span></li>
+          <li><span class="ar">«جهّز ردود لآخر 3 رسائل مهمة.»</span><span class="en">"Draft replies for the last 3 important messages."</span></li>
+          <li><span class="ar">«اقترح وقتاً لاجتماع مع [اسم] هذا الأسبوع.»</span><span class="en">"Suggest a time this week for a meeting with [name]."</span></li>
+        </ol>
+        <div class="note"><b><span class="ar">نصيحة:</span><span class="en">Tip:</span></b>
+          <span class="ar">أول مرة سيطلب ChatGPT إذن استخدام الأداة — اضغط موافقة.</span>
+          <span class="en">The first time, ChatGPT asks permission to use each tool — approve it.</span></div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step" id="step5">
+      <div class="num">5</div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3><span class="ar">فعّل الجدولة</span><span class="en">Turn on the schedule</span></h3>
+          <span class="mins"><span class="ar">3 دقائق</span><span class="en">3 min</span></span>
+        </div>
+        <p><span class="ar">ننشئ مهمتين مجدولتين. الطريقة الأسهل: الصق كل نص من التالي في محادثة داخل البروجكت، وسيؤكد ChatGPT إنشاء المهمة.</span>
+           <span class="en">We create two scheduled tasks. Easiest way: paste each text below into a chat inside the project and ChatGPT will confirm the task.</span></p>
+
+        <div class="copy-box ar">
+          <div class="copy-top"><span>☀️ المهمة 1: الملخص الصباحي</span><button class="copy-btn" type="button" data-copy="task1-ar">نسخ</button></div>
+<pre class="prompt" id="task1-ar">أنشئ مهمة مجدولة كل يوم الساعة 8:00 صباحاً: افحص Gmail والواتساب (Watsin) وتقويم اليوم، وأعطني الملخص الصباحي: 🔴 عاجل، 🟡 بانتظار ردي مع مدة التأخير، 🟢 للعلم، 📅 مواعيد اليوم. جهّز مسودات ردود للرسائل المهمة. لا ترسل أي شيء بدون موافقتي.</pre>
+        </div>
+        <div class="copy-box ar">
+          <div class="copy-top"><span>🔄 المهمة 2: فحص كل ساعة</span><button class="copy-btn" type="button" data-copy="task2-ar">نسخ</button></div>
+<pre class="prompt" id="task2-ar">أنشئ مهمة مجدولة كل ساعة من 9 صباحاً حتى 9 مساءً: افحص Gmail والواتساب (Watsin) للرسائل الجديدة منذ آخر فحص. نبّهني فقط إذا وجدت رسالة عاجلة، أو طلب موعد، أو محادثة تأخرت في الرد عليها، واقترح رداً جاهزاً لكل منها. إذا لا يوجد شيء مهم فلا ترسل تحديثاً. لا ترسل أي رسالة بدون موافقتي.</pre>
+        </div>
+
+        <div class="copy-box en">
+          <div class="copy-top"><span>☀️ Task 1: Morning summary</span><button class="copy-btn" type="button" data-copy="task1-en">Copy</button></div>
+<pre class="prompt ltr" id="task1-en">Create a scheduled task every day at 8:00 AM: check Gmail, WhatsApp (Watsin) and today's calendar, and give me the morning summary: 🔴 Urgent, 🟡 Waiting on my reply with how long, 🟢 FYI, 📅 Today's meetings. Draft replies for the important messages. Don't send anything without my approval.</pre>
+        </div>
+        <div class="copy-box en">
+          <div class="copy-top"><span>🔄 Task 2: Hourly check</span><button class="copy-btn" type="button" data-copy="task2-en">Copy</button></div>
+<pre class="prompt ltr" id="task2-en">Create a scheduled task every hour from 9 AM to 9 PM: check Gmail and WhatsApp (Watsin) for new messages since the last check. Only alert me if there's an urgent message, a meeting request, or a conversation I'm late replying to, and suggest a ready reply for each. If nothing important came in, don't post an update. Never send a message without my approval.</pre>
+        </div>
+
+        <ol class="sub" style="margin-top:16px">
+          <li><span class="ar">راجع المهام من القائمة الجانبية ← <span class="ui">Scheduled</span> (يمكنك من هناك التعديل أو الإيقاف المؤقت أو الحذف).</span>
+              <span class="en">Review the tasks in the sidebar → <span class="ui">Scheduled</span> (you can edit, pause or delete them there).</span></li>
+          <li><span class="ar">لتصلك التنبيهات: <span class="ui">Settings</span> ← <span class="ui">Notifications</span> واختر Push أو Email.</span>
+              <span class="en">To get the alerts: <span class="ui">Settings</span> → <span class="ui">Notifications</span> and choose Push or Email.</span></li>
+        </ol>
+        <div class="note"><b><span class="ar">ملاحظة:</span><span class="en">Note:</span></b>
+          <span class="ar">نصوص المهام تحتوي الأوامر الأساسية بنفسها، لأن المهمة المجدولة قد لا ترى ملفات البروجكت. خطة Plus تسمح بـ 5 مهام نشطة، والمهمتان هنا تكفيان.</span>
+          <span class="en">The task texts carry the key instructions themselves, because a scheduled task may not see the project's files. Plus allows 5 active tasks — these two are enough.</span></div>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:18px;font-weight:600;margin-top:10px">🎉 <span class="ar">مبروك! وكيلك الآن يعمل.</span><span class="en">Done! Your agent is now running.</span></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="kicker"><span class="ar">أسئلة سريعة</span><span class="en">Quick questions</span></div>
+    <h2><span class="ar">قبل أن تبدأ</span><span class="en">Before you start</span></h2>
+    <details>
+      <summary><span class="ar">هل سيرسل الوكيل رسائل باسمي؟</span><span class="en">Will the agent send messages as me?</span></summary>
+      <p><span class="ar">لا. التعليمات تمنعه من إرسال أي شيء بدون موافقتك؛ هو يجهّز المسودات وأنت تقرر.</span><span class="en">No. The instructions stop it from sending anything without your approval; it drafts, you decide.</span></p>
+    </details>
+    <details>
+      <summary><span class="ar">ماذا أحتاج لربط الواتساب؟</span><span class="en">What do I need to connect WhatsApp?</span></summary>
+      <p><span class="ar">حساب في <a class="lnk ext" href="https://watsin.net" target="_blank" rel="noopener">Watsin</a> مربوط برقمك، ثم ربط إضافة <a class="lnk ext" href="https://chatgpt.com/plugins/plugin_asdk_app_6b167b3922b481919b4cb2a75b3cf66e" target="_blank" rel="noopener">Watsin</a> في ChatGPT كما في الخطوة 1.</span><span class="en">A <a class="lnk ext" href="https://watsin.net" target="_blank" rel="noopener">Watsin</a> account linked to your number, then connect the <a class="lnk ext" href="https://chatgpt.com/plugins/plugin_asdk_app_6b167b3922b481919b4cb2a75b3cf66e" target="_blank" rel="noopener">Watsin</a> plugin in ChatGPT as in step 1.</span></p>
+    </details>
+    <details>
+      <summary><span class="ar">هل يعمل على الخطة المجانية؟</span><span class="en">Does it work on the free plan?</span></summary>
+      <p><span class="ar">الخطة المجانية تسمح بمهمة مرة يومياً فقط بدون أوقات دقيقة، لذلك الفحص كل ساعة يحتاج خطة مدفوعة (Plus أو أعلى).</span><span class="en">Free allows tasks at most once a day without exact times, so the hourly check needs a paid plan (Plus or higher).</span></p>
+    </details>
+    <details>
+      <summary><span class="ar">كيف أوقف الوكيل؟</span><span class="en">How do I stop the agent?</span></summary>
+      <p><span class="ar">من <span class="ui">Scheduled</span> أوقف المهام مؤقتاً أو احذفها، ويمكنك فصل أي أداة من <span class="ui">Settings</span> ← <span class="ui">Plugins</span>.</span><span class="en">Pause or delete the tasks in <span class="ui">Scheduled</span>, and disconnect any tool from <span class="ui">Settings</span> → <span class="ui">Plugins</span>.</span></p>
+    </details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="alt">
+  <div class="wrap">
+    <div class="cta-card">
+      <div>
+        <h3><span class="ar">تريد وكلاء أكثر لعملك؟</span><span class="en">Want more agents for your business?</span></h3>
+        <p class="muted"><span class="ar">في ورشة 3 أيام أونلاين نبني معاً وكلاء للمبيعات والدعم والمتابعة — بدون برمجة.</span><span class="en">In a 3-day online workshop we build sales, support and follow-up agents together — no coding.</span></p>
+      </div>
+      <a href="ai-agents-workshop.html" class="btn btn-primary"><span class="ar">تفاصيل الورشة</span><span class="en">Workshop details</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> <a href="index.html">Ahmad Muhanna · أحمد مهنا</a></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/971522346020" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.4c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script src="ai-tracker.js" defer></script>
+<script>
+(function(){
+  const root = document.documentElement;
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  function setLang(l){
+    root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr"; store.set("am_lang", l);
+    document.title = l === "ar"
+      ? "أنشئ وكيلك للذكاء الاصطناعي في ChatGPT خلال 15 دقيقة | أحمد مهنا"
+      : "Build your AI agent in ChatGPT in 15 minutes | Ahmad Muhanna";
+  }
+  function setTheme(t){ root.dataset.theme = t; store.set("am-theme", t);
+    document.getElementById("themeBtn").innerHTML = t === "dark"
+      ? '<span class="ar">الوضع الفاتح</span><span class="en">Light mode</span>'
+      : '<span class="ar">الوضع الداكن</span><span class="en">Dark mode</span>';
+  }
+  const qLang = new URLSearchParams(location.search).get("lang");
+  setLang(qLang === "en" || qLang === "ar" ? qLang : (store.get("am_lang") || "ar"));
+  setTheme(store.get("am-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+  document.getElementById("langBtn").onclick = () => setLang(root.lang === "ar" ? "en" : "ar");
+  document.getElementById("themeBtn").onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  document.querySelectorAll(".copy-btn").forEach(btn=>{
+    const label = btn.textContent;
+    btn.addEventListener("click", async ()=>{
+      const text = document.getElementById(btn.dataset.copy).innerText;
+      try{ await navigator.clipboard.writeText(text); }
+      catch(e){
+        const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+        ta.select(); try{ document.execCommand("copy"); }catch(_){} ta.remove();
+      }
+      btn.textContent = root.lang === "ar" ? "تم النسخ ✓" : "Copied ✓"; btn.classList.add("done");
+      setTimeout(()=>{ btn.textContent = label; btn.classList.remove("done"); }, 1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>
