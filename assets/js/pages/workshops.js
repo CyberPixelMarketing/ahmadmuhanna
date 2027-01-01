@@ -186,101 +186,37 @@
       var span = c && c.closest('label') && $('span', c.closest('label'));
       return span ? span.textContent.trim() : '';
     }
-    function sourceTag() {
-      if (params.get('utm_source')) return params.get('utm_source');
-      if (params.get('from')) return 'internal:' + params.get('from');
-      if (params.get('ref')) return 'ref:' + params.get('ref');
-      try { if (d.referrer) return 'ref:' + new URL(d.referrer).hostname.replace(/^www\./, ''); } catch (e) { }
-      return 'direct';
-    }
-
-    function payload(f, data) {
+    function message(f, data) {
       var variant = current.variant || 'waitlist';
       if (PAGE === 'paid' && variant === 'open') variant = 'waitlist';
-      var vals = data.values, v = vars();
-      var name = vals['الاسم / Name'] || '';
-      var email = data.email || vals.email || '';
-      var mailVars = { name: name, date: v.date, time: v.time, link: cfg.workshopLink || '' };
-      var reply = AM.fill(AM.t('mail_reply_' + variant) || AM.t('mail_reply_waitlist'), mailVars);
-      /* The attendance link only ever goes out for an open session */
-      if (variant !== 'open' && cfg.workshopLink) reply = reply.split(cfg.workshopLink).join('');
-      var subj = (AM.content().ar['mail_subject_' + variant] || AM.content().ar.mail_subject_waitlist || '') + ' — ' + AM.lang.toUpperCase();
+      var vals = data.values;
       return {
-        _subject: subj,
-        _template: 'table',
-        _captcha: 'false',
-        _autoresponse: reply,
-        email: email,
-        'الاسم / Name': name,
-        'رقم الهاتف / Phone': (data.phone && data.phone.e164) || vals['رقم الهاتف / Phone'] || '',
-        'الإيميل / Email': email,
-        'نوع البزنس / Business type': chipText('نوع البزنس / Business type'),
-        'الخبرة في AI / Experience': chipText('الخبرة في AI / Experience'),
-        'اسم البزنس / Business': vals['اسم البزنس / Business'] || '',
-        'ويبسايت أو انستاغرام / Website-Instagram': vals['ويبسايت أو انستاغرام / Website-Instagram'] || '',
-        'الحالة / Status': variant === 'open' ? 'registered' : variant,
-        'الورشة / Workshop': PAGE,
-        'المصدر / Source': sourceTag(),
-        'اللغة / Language': AM.lang
+        kind: PAGE + '_' + variant,
+        date: vars().date,
+        vars: {
+          role: chipText('نوع البزنس / Business type'),
+          level: chipText('الخبرة في AI / Experience'),
+          company: vals['اسم البزنس / Business'],
+          web: vals['ويبسايت أو انستاغرام / Website-Instagram']
+        }
       };
-    }
-
-    function success(f, p) {
-      var variant = current.variant === 'open' && PAGE === 'free' ? 'open' : (current.variant === 'full' ? 'full' : 'waitlist');
-      var v = vars();
-      var email = p.email || '';
-      AM.store.set('am_waitlisted', JSON.stringify({ ts: Date.now(), state: variant, ws: PAGE }));
-      var bodyTpl = AM.fill(AM.t('ok_p_' + variant) || AM.t('ok_p_waitlist'), { date: v.date, time: v.time });
-      var body = bodyTpl.split('{email}').map(esc).join('<bdi class="ltr">' + esc(email) + '</bdi>');
-      var guideHref = 'learn-ai.html' + (AM.lang === 'en' ? '?lang=en' : '') + '#m1';
-      var actions = '';
-      if (variant === 'open' && cfg.workshopLink) {
-        actions += '<a class="btn btn--primary btn--block" href="' + esc(cfg.workshopLink) + '" target="_blank" rel="noopener" data-track="cta_click" data-cta="success_calendar" data-target="calendar">' +
-          '<svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>' + esc(AM.t('ok_cal')) + '</span></a>';
-        actions += '<a class="btn btn--secondary btn--block" href="' + guideHref + '" data-track="cta_click" data-cta="success_guide" data-target="guide">' + esc(AM.t('ok_guide')) + '</a>';
-      } else {
-        actions += '<a class="btn btn--primary btn--block" href="' + guideHref + '" data-track="cta_click" data-cta="success_guide" data-target="guide">' + esc(AM.t('ok_guide')) + '</a>';
-      }
-      actions += '<a class="btn btn--wa btn--block" href="https://wa.me/" data-wa="share_ws" data-track="share_click" data-track-props=\'{"content":"waitlist","method":"wa"}\'>' +
-        AM.icon('whatsapp') + '<span>' + esc(AM.t('ok_share')) + '</span></a>';
-      /* Submit morph: the button turns into a check, then the panel swaps in */
-      var btn = $('[type="submit"]', f);
-      var finish = function () {
-      var panel = AM.formSuccess(f, {
-        title: AM.t('ok_h_' + variant) || AM.t('ok_h_waitlist'),
-        body: '',
-        html: '<p class="muted">' + body + '</p><div class="ws-success__actions">' + actions + '</div>'
-      });
-      var empty = panel.querySelector('h3 + p.muted');
-      if (empty && !empty.textContent.trim()) empty.remove();
-      if (panelHead) panelHead.hidden = true;
-      AM.refreshWaLinks();
-      AM.toast(AM.t('toast_ok_' + variant) || AM.t('toast_ok_waitlist'), { type: 'success' });
-      };
-      if (btn && !AM.reducedMotion()) {
-        btn.classList.add('ws-done');
-        btn.insertAdjacentHTML('beforeend', '<svg class="ws-done__check icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>');
-        setTimeout(finish, 520);
-      } else finish();
     }
 
     if (form) {
-      AM.initForm(form, { name: 'waitlist', payload: payload, onSuccess: success });
+      AM.initForm(form, {
+        name: 'waitlist',
+        message: message,
+        actions: function () {
+          return '<a class="btn btn--secondary btn--block" href="learn-ai.html' + (AM.lang === 'en' ? '?lang=en' : '') + '#m1" data-track="cta_click" data-cta="success_guide" data-target="guide">' + esc(AM.t('ok_guide')) + '</a>';
+        },
+        onSent: function () {
+          AM.store.set('am_waitlisted', JSON.stringify({ ts: Date.now(), state: current.variant || 'waitlist', ws: PAGE }));
+          if (panelHead) panelHead.hidden = true;
+        }
+      });
     }
 
-    /* Optional legacy path: CONFIG.scriptURL (Google Apps Script) instead of FormSubmit */
-    if (cfg.scriptURL) {
-      AM.submit = function (p) {
-        var fields = {};
-        Object.keys(p).forEach(function (k) { if (k.charAt(0) !== '_' && k !== 'email') fields[k] = p[k]; });
-        return fetch(cfg.scriptURL, {
-          method: 'POST',
-          body: JSON.stringify({ adminSubject: p._subject, replySubject: AM.t('mail_reply_subject'), replyBody: p._autoresponse, email: p.email, fields: fields })
-        }).then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok) throw new Error('script failed'); return j; });
-      };
-    }
-
-    /* Returning visitor who already joined the waitlist on this device */
+    /* Returning visitor who already opened the WhatsApp registration on this device */
     var returningBox = $('[data-ws-returning]');
     function initReturning(variant) {
       if (!returningBox || !form || !form.isConnected) return;

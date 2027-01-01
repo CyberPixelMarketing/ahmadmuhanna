@@ -146,8 +146,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fustat:wght@600;700&family=Readex+Pro:wght@400;500;600&family=Funnel+Display:wght@500;600&family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@87.5,400;87.5,500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261008d">
-<link rel="stylesheet" href="assets/css/pages/workshops.css?v=20261008d">
+<link rel="stylesheet" href="assets/css/site.css?v=20270101a">
+<link rel="stylesheet" href="assets/css/pages/workshops.css?v=20270101a">
 <link rel="stylesheet" href="assets/css/pages/prompters.css?v=20261008c">
 </head>
 <body class="ws-page omp-page">
@@ -229,11 +229,11 @@
           </div>
 
           <div class="ws-returning" data-omp-returning hidden>
-            <p><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="returning">أنت مسجّل في قائمة الانتظار من هذا الجهاز. سأرسل لك الموعد فور الإعلان عنه.</span></p>
-            <button class="link" type="button" data-omp-again><span data-i18n="returning_again">سجّل شخصاً آخر</span><svg class="icon icon--dir" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <p><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="returning">بدأت التسجيل من هذا الجهاز عبر واتساب. إذا أرسلت الرسالة، أرسل لك الموعد فور الإعلان عنه.</span></p>
+            <button class="link" type="button" data-omp-again><span data-i18n="returning_again">سجّل من جديد</span><svg class="icon icon--dir" aria-hidden="true"><use href="#i-chevron"/></svg></button>
           </div>
 
-          <form class="form" id="omp-form" action="https://formsubmit.co/ahmadmuhanna@gmail.com" method="POST" data-cta-bar-hide>
+          <form class="form" id="omp-form" action="https://wa.me/971522346020" data-cta-bar-hide>
             <div class="field">
               <label class="field__label" for="in_name"><span data-i18n="f_name">الاسم</span> <span class="req" data-i18n="f_req">(مطلوب)</span></label>
               <input class="input" id="in_name" name="الاسم / Name" type="text" autocomplete="name" required data-error-required="err_name" data-track-field="name">
@@ -261,18 +261,10 @@
                 <label class="chip"><input type="radio" name="One Million Prompters" value="حصلت على الشهادة / Certified"><span data-i18n="f_o3">حصلت على الشهادة</span></label>
               </div>
             </fieldset>
-            <div class="honey" aria-hidden="true"><label for="f_honey">Leave empty</label><input id="f_honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
-            <!-- No-JS fallback only. With JS the payload is built by the page script below. -->
-            <input type="hidden" name="_subject" value="مشترك جديد — قائمة انتظار — One Million Prompters — AR">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="الحالة / Status" value="waitlist">
-            <input type="hidden" name="الورشة / Workshop" value="free">
-            <input type="hidden" name="المصدر / Source" value="one-million-prompters">
-            <input type="hidden" name="_autoresponse" value="تم تسجيلك في قائمة انتظار الورشة الأونلاين المجانية مع أحمد مهنا. عند تحديد الموعد أرسل لك التاريخ ورابط التسجيل على هذا الإيميل وعلى واتساب. احفظ رقمي على واتساب: +971 52 234 6020. أحمد مهنا">
+            <!-- Submit opens WhatsApp with these details (assets/js/site.js, section 10). No-JS: opens the chat. -->
             <div class="form__actions" data-hero-cta>
-              <button class="btn btn--primary btn--block" type="submit"><span data-i18n="submit">أبلغني بموعد الورشة</span></button>
-              <p class="form__consent" data-i18n="f_consent">أستخدم بياناتك للتواصل بخصوص الورشة فقط.</p>
+              <button class="btn btn--primary btn--block" type="submit"><span data-i18n="submit">سجّل عبر واتساب</span></button>
+              <p class="form__consent" data-i18n="f_consent">يفتح واتساب برسالة فيها بياناتك، فاضغط إرسال. أستخدمها للتواصل بخصوص الورشة فقط.</p>
             </div>
           </form>
 
@@ -634,13 +626,13 @@ const CONFIG = {
         eyebrow: 'One Million Prompters',
         title: 'كن واحداً من المليون، وتدرّب مباشرة بالعربية',
         body_waitlist: 'ورشة أونلاين مجانية لمدة ساعة تطبّق فيها كتابة الأوامر على عملك أنت. الموعد يُعلن قريباً: اترك اسمك ورقمك على واتساب لتصلك الدعوة قبل غيرك.',
-        submit: 'أبلغني بالموعد'
+        submit: 'سجّل عبر واتساب'
       },
       en: {
         eyebrow: 'One Million Prompters',
         title: 'Be one of the million, and practise live',
         body_waitlist: 'A free one-hour online workshop where you apply prompting to your own work, in Arabic or English. The date is announced soon: leave your name and WhatsApp number to hear first.',
-        submit: 'Notify me of the date'
+        submit: 'Join via WhatsApp'
       }
     }
   }
@@ -706,22 +698,16 @@ const CONTENT = {
 
     f_h: "تدرّب كواحد من المليون، مباشرة وبالعربية",
     f_sub: "ورشة أونلاين مجانية لمدة ساعة تطبّق فيها ما تعلّمته على مهامك أنت. الموعد يُعلن قريباً: اترك بياناتك ليصلك أولاً، ولا دفع الآن.",
-    returning: "أنت مسجّل في قائمة الانتظار من هذا الجهاز. سأرسل لك الموعد فور الإعلان عنه.",
-    returning_again: "سجّل شخصاً آخر",
+    returning: "بدأت التسجيل من هذا الجهاز عبر واتساب. إذا أرسلت الرسالة، أرسل لك الموعد فور الإعلان عنه.",
+    returning_again: "سجّل من جديد",
     f_name: "الاسم", f_req: "(مطلوب)", f_opt: "(اختياري)",
     f_phone: "رقم الواتساب", f_country: "رمز الدولة", f_phone_hint: "لإرسال الموعد على واتساب فقط",
     f_email: "البريد الإلكتروني",
     f_omp: "أين وصلت في <bdi>One Million Prompters</bdi>؟", f_o1: "لم أبدأ بعد", f_o2: "أدرس الوحدات", f_o3: "حصلت على الشهادة",
-    submit: "أبلغني بموعد الورشة",
-    f_consent: "أستخدم بياناتك للتواصل بخصوص الورشة فقط.",
+    submit: "سجّل عبر واتساب",
+    f_consent: "يفتح واتساب برسالة فيها بياناتك، فاضغط إرسال. أستخدمها للتواصل بخصوص الورشة فقط.",
     err_name: "اكتب اسمك.",
-    ok_h: "تمّ. أنت على قائمة الانتظار.",
-    ok_p: "سأرسل لك موعد الورشة على {email} وعلى واتساب فور الإعلان عنه. أرسلت لك رسالة تأكيد الآن، وقد تصل إلى الرسائل غير المرغوبة.",
     ok_official: "إلى ذلك الحين: ابدأ الدورة الرسمية",
-    ok_share: "أرسل الصفحة لزميل على واتساب",
-    toast_ok: "تم التسجيل. رسالة التأكيد في طريقها إلى بريدك.",
-    mail_subject: "مشترك جديد — قائمة انتظار — One Million Prompters",
-    mail_reply: "أهلاً {name}،\n\nتم تسجيلك في قائمة انتظار الورشة الأونلاين المجانية، من صفحة One Million Prompters.\n\nماذا بعد؟\n1) إن لم تبدأ بعد، سجّل في الدورة الرسمية: https://omp.dub.ai/register\n2) عند تحديد موعد الورشة، أرسل لك التاريخ ورابط التسجيل على هذا الإيميل وعلى واتساب.\n3) إلى ذلك الحين، جرّب أداة بناء الطلبات في الدليل المجاني:\nhttps://ahmadmuhanna.com/learn-ai.html?utm_source=email&utm_medium=autoresponse&utm_campaign=omp#builder\n4) احفظ رقمي على واتساب حتى تصلك رسالة الموعد: +971 52 234 6020\n\nعندك سؤال؟ ردّ على هذا الإيميل أو راسلني على واتساب.\n\nأحمد مهنا\nمدرب ذكاء اصطناعي، دبي",
 
     facts_title: "بطاقة المبادرة", facts_asof: "تحديث 8 أكتوبر 2026", facts_cap: "حقائق مختصرة عن مبادرة One Million Prompters",
     fx_name: "الاسم", fx_name_v: "<bdi>One Million Prompters</bdi> · مليون خبير لأوامر الذكاء الاصطناعي",
@@ -839,21 +825,16 @@ const CONTENT = {
 
     f_h: "Practise as one of the million, live",
     f_sub: "A free one-hour online workshop where you apply what you learned to your own tasks. The date is announced soon: leave your details to hear first. Nothing to pay now.",
-    returning: "You’re already on the waitlist from this device. I’ll send you the date as soon as it’s set.",
-    returning_again: "Register someone else",
+    returning: "You started registering on WhatsApp from this device. If you sent the message, I’ll send you the date as soon as it’s set.",
+    returning_again: "Register again",
     f_name: "Name", f_req: "(required)", f_opt: "(optional)",
     f_phone: "WhatsApp number", f_country: "Country code", f_phone_hint: "Only used to send you the date on WhatsApp",
     f_email: "Email",
     f_omp: "Where are you in One Million Prompters?", f_o1: "Not started yet", f_o2: "Taking the modules", f_o3: "Certified",
-    submit: "Notify me of the workshop date",
-    f_consent: "Your details are used only to contact you about the workshop.",
+    submit: "Join via WhatsApp",
+    f_consent: "Opens WhatsApp with your details filled in; just press send. I use them only to contact you about the workshop.",
     err_name: "Enter your name.",
-    ok_h: "Done. You’re on the waitlist.",
-    ok_p: "I’ll send the workshop date to {email} and on WhatsApp as soon as it’s set. A confirmation is on its way now; check spam if you don’t see it.",
     ok_official: "Meanwhile: start the official course",
-    ok_share: "Send this page to a colleague on WhatsApp",
-    toast_ok: "You’re registered. A confirmation is on its way to your email.",
-    mail_reply: "Hi {name},\n\nYou’re on the waitlist for the free online workshop, from the One Million Prompters page.\n\nWhat happens next\n1) If you haven’t started yet, register for the official course: https://omp.dub.ai/register\n2) When the workshop date is set, I’ll send it with the registration link to this email and on WhatsApp.\n3) Until then, try the prompt builder in the free guide:\nhttps://ahmadmuhanna.com/learn-ai.html?lang=en&utm_source=email&utm_medium=autoresponse&utm_campaign=omp#builder\n4) Save my WhatsApp number so the date message reaches you: +971 52 234 6020\n\nQuestions? Reply to this email or message me on WhatsApp.\n\nAhmad Muhanna\nAI trainer, Dubai",
 
     facts_title: "initiative · facts", facts_asof: "UPDATED 2026-10-08", facts_cap: "Key facts about the One Million Prompters initiative",
     fx_name: "Name", fx_name_v: "One Million Prompters · مليون خبير لأوامر الذكاء الاصطناعي",
@@ -956,7 +937,7 @@ const CONTENT = {
 };
 /* ===== End of edit zone ===== */
 
-/* Page script: the waitlist form (same FormSubmit endpoint and field names as free-workshop.html) */
+/* Page script: the waitlist form. Submitting opens WhatsApp with the details (site.js, section 10) */
 (window.AMQ = window.AMQ || []).push(function (AM) {
   var d = document;
   var form = d.getElementById('omp-form');
@@ -964,7 +945,7 @@ const CONTENT = {
   var back = d.querySelector('[data-omp-returning]');
   if (!form) return;
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var chip = function (name) { var el = form.querySelector('[name="' + name + '"]:checked'); return el ? el.value : ''; };
+  var chip = function (name) { var el = form.querySelector('[name="' + name + '"]:checked'); return el ? el.closest('label').querySelector('span').textContent.trim() : ''; };
 
   /* Returning visitor who already joined a waitlist on this device */
   if (back && AM.store.get('am_waitlisted')) { back.hidden = false; form.hidden = true; }
@@ -976,46 +957,20 @@ const CONTENT = {
 
   AM.initForm(form, {
     name: 'omp_waitlist',
-    payload: function (f, data) {
-      var v = data.values;
-      var name = v['الاسم / Name'] || '';
-      var email = data.email || v.email || '';
-      return {
-        _subject: AM.content().ar.mail_subject + ' — ' + AM.lang.toUpperCase(),
-        _template: 'table',
-        _captcha: 'false',
-        _autoresponse: AM.fill(AM.t('mail_reply'), { name: name }),
-        email: email,
-        'الاسم / Name': name,
-        'رقم الهاتف / Phone': (data.phone && data.phone.e164) || v['رقم الهاتف / Phone'] || '',
-        'الإيميل / Email': email,
-        'One Million Prompters': chip('One Million Prompters'),
-        'الحالة / Status': 'waitlist',
-        'الورشة / Workshop': 'free',
-        'المصدر / Source': 'one-million-prompters',
-        'اللغة / Language': AM.lang
-      };
+    message: function () { return { kind: 'omp', vars: { omp: chip('One Million Prompters') } }; },
+    actions: function () {
+      return '<a class="btn btn--secondary btn--block" href="https://omp.dub.ai/register" target="_blank" rel="noopener" data-track="cta_click" data-cta="success_official" data-target="external">' +
+        '<span>' + esc(AM.t('ok_official')) + '</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>';
     },
-    onSuccess: function (f, p) {
+    onSent: function () {
       AM.store.set('am_waitlisted', JSON.stringify({ ts: Date.now(), state: 'waitlist', ws: 'omp' }));
       AM.store.set('am_lead_done', String(Date.now()));
-      var body = AM.t('ok_p').split('{email}').map(esc).join('<bdi class="ltr">' + esc(p.email || '') + '</bdi>');
-      var actions =
-        '<a class="btn btn--primary btn--block" href="https://omp.dub.ai/register" target="_blank" rel="noopener" data-track="cta_click" data-cta="success_official" data-target="external">' +
-          '<span>' + esc(AM.t('ok_official')) + '</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>' +
-        '<a class="btn btn--wa btn--block" href="https://wa.me/" data-wa="share_ws" data-track="share_click" data-track-props=\'{"content":"omp","method":"wa"}\'>' +
-          AM.icon('whatsapp') + '<span>' + esc(AM.t('ok_share')) + '</span></a>';
-      AM.formSuccess(f, { title: AM.t('ok_h'), body: '', html: '<p class="muted">' + body + '</p><div class="ws-success__actions">' + actions + '</div>' });
-      var empty = d.querySelector('#join .form-success h3 + p.muted');
-      if (empty && !empty.textContent.trim()) empty.remove();
       if (head) head.hidden = true;
-      AM.refreshWaLinks();
-      AM.toast(AM.t('toast_ok'), { type: 'success' });
     }
   });
 });
 </script>
-<script src="assets/js/site.js?v=20261008e" defer></script>
+<script src="assets/js/site.js?v=20270101a" defer></script>
 <script src="assets/js/motion.js" defer></script>
 <script src="ai-tracker.js" defer></script>
 </body>

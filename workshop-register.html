@@ -71,8 +71,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fustat:wght@600;700&family=Readex+Pro:wght@400;500;600&family=Funnel+Display:wght@500;600&family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@87.5,400;87.5,500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261008d">
-<link rel="stylesheet" href="assets/css/pages/workshops.css?v=20261008d">
+<link rel="stylesheet" href="assets/css/site.css?v=20270101a">
+<link rel="stylesheet" href="assets/css/pages/workshops.css?v=20270101a">
 </head>
 <body class="ws-page" data-ws-page="paid">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -161,11 +161,11 @@
           </div>
 
           <div class="ws-returning" data-ws-returning hidden>
-            <p><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="returning">أنت مسجّل في قائمة الانتظار من هذا الجهاز. سأرسل لك الموعد فور الإعلان عنه.</span></p>
-            <button class="link" type="button" data-ws-again><span data-i18n="returning_again">سجّل شخصاً آخر</span><svg class="icon icon--dir" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <p><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="returning">بدأت التسجيل من هذا الجهاز عبر واتساب. إذا أرسلت الرسالة، أرسل لك الموعد فور الإعلان عنه.</span></p>
+            <button class="link" type="button" data-ws-again><span data-i18n="returning_again">سجّل من جديد</span><svg class="icon icon--dir" aria-hidden="true"><use href="#i-chevron"/></svg></button>
           </div>
 
-          <form class="form" id="waitlist-form" action="https://formsubmit.co/ahmadmuhanna@gmail.com" method="POST" data-cta-bar-hide>
+          <form class="form" id="waitlist-form" action="https://wa.me/971522346020" data-cta-bar-hide>
             <div class="field">
               <label class="field__label" for="in_name"><span data-i18n="f_name">الاسم</span> <span class="req" data-i18n="f_req">(مطلوب)</span></label>
               <input class="input" id="in_name" name="الاسم / Name" type="text" autocomplete="name" required data-error-required="err_name" data-track-field="name">
@@ -210,17 +210,10 @@
                 <div class="field"><label class="field__label" for="in_web" data-i18n="f_web">الموقع أو حساب إنستغرام</label><input class="input ltr" id="in_web" name="ويبسايت أو انستاغرام / Website-Instagram" type="text" inputmode="url" autocomplete="url" placeholder="@handle"></div>
               </div></div>
             </details>
-            <div class="honey" aria-hidden="true"><label for="f_honey">Leave empty</label><input id="f_honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
-            <!-- No-JS fallback only. With JS the payload is built in assets/js/pages/workshops.js. -->
-            <input type="hidden" name="_subject" value="مشترك جديد — قائمة انتظار الورشة المدفوعة — AR">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="الحالة / Status" value="waitlist">
-            <input type="hidden" name="الورشة / Workshop" value="paid">
-            <input type="hidden" name="_autoresponse" value="تم تسجيلك في قائمة انتظار ورشة «الذكاء الاصطناعي لعملك بأقل عدد من التطبيقات» (50 درهماً). عند تحديد الموعد القادم أرسل لك التاريخ ورابط الدفع على هذا الإيميل وعلى واتساب، ولا تدفع شيئاً قبل ذلك. احفظ رقمي على واتساب: +971 52 234 6020. أحمد مهنا">
+            <!-- Submit opens WhatsApp with these details (assets/js/site.js, section 10). No-JS: opens the chat. -->
             <div class="form__actions">
-              <button class="btn btn--primary btn--block" type="submit"><span data-ws="submit">أبلغني بالموعد</span></button>
-              <p class="form__consent" data-i18n="f_consent">أستخدم بياناتك للتواصل بخصوص الورشة فقط.</p>
+              <button class="btn btn--primary btn--block" type="submit"><span data-ws="submit">سجّل عبر واتساب</span></button>
+              <p class="form__consent" data-i18n="f_consent">يفتح واتساب برسالة فيها بياناتك، فاضغط إرسال. أستخدمها للتواصل بخصوص الورشة فقط.</p>
             </div>
           </form>
 
@@ -489,9 +482,7 @@ const CONFIG = {
   lastSessionDate: "2026-08-05T17:00:00+04:00",
   /* true = seats are full: no pay button, the waitlist form shows instead. */
   seatsFull: false,
-  sessionType: "paid",
-  /* Optional Google Apps Script URL for the waitlist form. Empty = FormSubmit. */
-  scriptURL: ""
+  sessionType: "paid"
 };
 
 const CONTENT = {
@@ -533,34 +524,22 @@ const CONTENT = {
     f_h_full: "اكتملت مقاعد ورشة {date}",
     f_sub_waitlist: "الجلسة السابقة: {past_date}. سجّل لتعرف الموعد القادم أولاً، وتدفع فقط بعد تحديده.",
     f_sub_full: "إذا تفرّغ مقعد أو فُتحت جلسة جديدة، تصلك رسالة أولاً.",
-    submit_waitlist: "أبلغني بالموعد", submit_full: "أبلغني بالموعد",
+    submit_waitlist: "سجّل عبر واتساب", submit_full: "سجّل عبر واتساب",
     pp_h_open: "احجز مقعدك في ورشة {date}",
     price_note: "للمقعد، عبر <bdi>Ziina</bdi>",
     price_after: "بعد الدفع أرسل الإيصال على واتساب مع اسمك الكامل لتثبيت مقعدك.",
-    returning: "أنت مسجّل في قائمة الانتظار من هذا الجهاز. سأرسل لك الموعد فور الإعلان عنه.",
-    returning_again: "سجّل شخصاً آخر",
+    returning: "بدأت التسجيل من هذا الجهاز عبر واتساب. إذا أرسلت الرسالة، أرسل لك الموعد فور الإعلان عنه.",
+    returning_again: "سجّل من جديد",
     f_name: "الاسم", f_req: "(مطلوب)", f_opt: "(اختياري)",
     f_phone: "رقم الواتساب", f_country: "رمز الدولة", f_phone_hint: "لإرسال الموعد ورابط الدفع على واتساب فقط",
     f_email: "البريد الإلكتروني",
     f_you: "أنت", f_c1: "موظف/ة", f_c2: "صاحب/ة عمل", f_c3: "مدير/ة أو قائد فريق", f_c4: "مستقل/ة", f_c5: "أخرى",
     f_exp: "مستواك في الذكاء الاصطناعي", f_e1: "مبتدئ", f_e2: "متوسط", f_e3: "متقدم",
     f_more: "تفاصيل إضافية (اختياري)", f_biz: "اسم الشركة أو النشاط", f_web: "الموقع أو حساب إنستغرام",
-    f_consent: "أستخدم بياناتك للتواصل بخصوص الورشة فقط.",
+    f_consent: "يفتح واتساب برسالة فيها بياناتك، فاضغط إرسال. أستخدمها للتواصل بخصوص الورشة فقط.",
     err_name: "اكتب اسمك.",
+    ok_guide: "ابدأ الدليل المجاني الآن",
 
-    ok_h_waitlist: "تمّ. أنت على قائمة الانتظار.",
-    ok_p_waitlist: "سأرسل لك موعد الورشة القادمة ورابط الدفع على {email} وعلى واتساب فور الإعلان عنه. لا تدفع شيئاً قبل ذلك. أرسلت لك رسالة تأكيد الآن، وقد تصل إلى الرسائل غير المرغوبة.",
-    ok_h_full: "تمّ. أنت على قائمة الانتظار.",
-    ok_p_full: "إذا تفرّغ مقعد أو فُتحت جلسة جديدة، أرسل لك على {email} وعلى واتساب.",
-    ok_guide: "ابدأ الدليل المجاني الآن", ok_share: "أرسل الورشة لزميل على واتساب",
-    toast_ok_waitlist: "تم التسجيل. رسالة التأكيد في طريقها إلى بريدك.",
-    toast_ok_full: "تم التسجيل في قائمة الانتظار.",
-
-    mail_subject_waitlist: "مشترك جديد — قائمة انتظار الورشة المدفوعة",
-    mail_subject_full: "مشترك جديد — قائمة انتظار الورشة المدفوعة (المقاعد مكتملة)",
-    mail_reply_subject: "ورشة الذكاء الاصطناعي لعملك",
-    mail_reply_waitlist: "أهلاً {name}،\n\nتم تسجيلك في قائمة انتظار ورشة «الذكاء الاصطناعي لعملك بأقل عدد من التطبيقات» (50 درهماً).\n\nماذا بعد؟\n1) عند تحديد الموعد القادم، أرسل لك التاريخ ورابط الدفع على هذا الإيميل وعلى واتساب. لا تدفع شيئاً قبل ذلك.\n2) إلى ذلك الحين، ابدأ بالمحور الخامس من الدليل المجاني، وهو الأهم عملياً، وجرّب أداة بناء الطلبات:\nhttps://ahmadmuhanna.com/learn-ai?utm_source=email&utm_medium=autoresponse#m5\n3) احفظ رقمي على واتساب حتى تصلك رسالة الموعد: +971 52 234 6020\n\nعندك سؤال؟ ردّ على هذا الإيميل أو راسلني على واتساب.\n\nأحمد مهنا\nمدرب ذكاء اصطناعي، دبي",
-    mail_reply_full: "أهلاً {name}،\n\nاكتملت مقاعد ورشة «الذكاء الاصطناعي لعملك بأقل عدد من التطبيقات» يوم {date}، وسجّلتك في قائمة الانتظار.\n\nإذا تفرّغ مقعد أو فُتحت جلسة جديدة، أرسل لك على هذا الإيميل وعلى واتساب.\nاحفظ رقمي على واتساب حتى تصلك الرسالة: +971 52 234 6020\n\nأحمد مهنا\nمدرب ذكاء اصطناعي، دبي",
 
     out_h: "ما تخرج به من الورشة",
     out_1: "قائمة قصيرة بالأدوات التي تكفي مهام عملك اليومية، بدل عشرات التطبيقات.",
@@ -654,32 +633,22 @@ const CONTENT = {
     f_h_full: "The {date} workshop is full",
     f_sub_waitlist: "Last session: {past_date}. Join to hear the next date first. You only pay once it’s set.",
     f_sub_full: "If a seat frees up or a new session opens, you’ll hear first.",
-    submit_waitlist: "Notify me of the date", submit_full: "Notify me of the date",
+    submit_waitlist: "Join via WhatsApp", submit_full: "Join via WhatsApp",
     pp_h_open: "Reserve your seat for {date}",
     price_note: "per seat, via Ziina",
     price_after: "After paying, send the receipt on WhatsApp with your full name to confirm your seat.",
-    returning: "You’re already on the waitlist from this device. I’ll send you the date as soon as it’s set.",
-    returning_again: "Register someone else",
+    returning: "You started registering on WhatsApp from this device. If you sent the message, I’ll send you the date as soon as it’s set.",
+    returning_again: "Register again",
     f_name: "Name", f_req: "(required)", f_opt: "(optional)",
     f_phone: "WhatsApp number", f_country: "Country code", f_phone_hint: "Only used to send you the date and payment link on WhatsApp",
     f_email: "Email",
     f_you: "You are", f_c1: "Employee", f_c2: "Business owner", f_c3: "Manager or team lead", f_c4: "Freelancer", f_c5: "Other",
     f_exp: "Your AI level", f_e1: "Beginner", f_e2: "Intermediate", f_e3: "Advanced",
     f_more: "Additional details (optional)", f_biz: "Company or business name", f_web: "Website or Instagram",
-    f_consent: "Your details are used only to contact you about the workshop.",
+    f_consent: "Opens WhatsApp with your details filled in; just press send. I use them only to contact you about the workshop.",
     err_name: "Enter your name.",
+    ok_guide: "Start the free guide now",
 
-    ok_h_waitlist: "Done. You’re on the waitlist.",
-    ok_p_waitlist: "I’ll send the next workshop date and the payment link to {email} and on WhatsApp as soon as it’s announced. Don’t pay anything before then. A confirmation is on its way now; check spam if you don’t see it.",
-    ok_h_full: "Done. You’re on the waitlist.",
-    ok_p_full: "If a seat frees up or a new session opens, I’ll write to {email} and on WhatsApp.",
-    ok_guide: "Start the free guide now", ok_share: "Send this workshop to a colleague on WhatsApp",
-    toast_ok_waitlist: "You’re registered. A confirmation is on its way to your email.",
-    toast_ok_full: "You’re on the waitlist.",
-
-    mail_reply_subject: "AI for your business workshop",
-    mail_reply_waitlist: "Hi {name},\n\nYou’re on the waitlist for the workshop \"AI for your business, with fewer apps\" (AED 50).\n\nWhat happens next\n1) When the next date is set, I’ll send it with the payment link to this email and on WhatsApp. Don’t pay anything before then.\n2) Until then, start with module 5 of the free guide, the most practical one, and try the prompt builder:\nhttps://ahmadmuhanna.com/learn-ai?lang=en&utm_source=email&utm_medium=autoresponse#m5\n3) Save my WhatsApp number so the date message reaches you: +971 52 234 6020\n\nQuestions? Reply to this email or message me on WhatsApp.\n\nAhmad Muhanna\nAI trainer, Dubai",
-    mail_reply_full: "Hi {name},\n\nThe {date} session of \"AI for your business, with fewer apps\" is full, so you’re on the waitlist.\n\nIf a seat frees up or a new session opens, I’ll write to this email and on WhatsApp.\nSave my WhatsApp number so the message reaches you: +971 52 234 6020\n\nAhmad Muhanna\nAI trainer, Dubai",
 
     out_h: "What you leave with",
     out_1: "A short list of tools that covers your daily work, instead of dozens of apps.",
@@ -739,9 +708,9 @@ const CONTENT = {
 };
 /* ===== End of edit zone ===== */
 </script>
-<script src="assets/js/site.js?v=20261008d" defer></script>
+<script src="assets/js/site.js?v=20270101a" defer></script>
 <script src="assets/js/motion.js" defer></script>
-<script src="assets/js/pages/workshops.js?v=20261008d" defer></script>
+<script src="assets/js/pages/workshops.js?v=20270101a" defer></script>
 <script src="ai-tracker.js" defer></script>
 </body>
 </html>

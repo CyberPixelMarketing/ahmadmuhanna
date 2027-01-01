@@ -70,8 +70,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fustat:wght@600;700&family=Readex+Pro:wght@400;500;600&family=Funnel+Display:wght@500;600&family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@87.5,400;87.5,500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261008d">
-<link rel="stylesheet" href="assets/css/pages/workshops.css?v=20261008d">
+<link rel="stylesheet" href="assets/css/site.css?v=20270101a">
+<link rel="stylesheet" href="assets/css/pages/workshops.css?v=20270101a">
 </head>
 <body class="ws-page" data-ws-page="free">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -150,11 +150,11 @@
           </div>
 
           <div class="ws-returning" data-ws-returning hidden>
-            <p><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="returning">أنت مسجّل في قائمة الانتظار من هذا الجهاز. سأرسل لك الموعد فور الإعلان عنه.</span></p>
-            <button class="link" type="button" data-ws-again><span data-i18n="returning_again">سجّل شخصاً آخر</span><svg class="icon icon--dir" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <p><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="returning">بدأت التسجيل من هذا الجهاز عبر واتساب. إذا أرسلت الرسالة، أرسل لك الموعد فور الإعلان عنه.</span></p>
+            <button class="link" type="button" data-ws-again><span data-i18n="returning_again">سجّل من جديد</span><svg class="icon icon--dir" aria-hidden="true"><use href="#i-chevron"/></svg></button>
           </div>
 
-          <form class="form" id="waitlist-form" action="https://formsubmit.co/ahmadmuhanna@gmail.com" method="POST" data-cta-bar-hide>
+          <form class="form" id="waitlist-form" action="https://wa.me/971522346020" data-cta-bar-hide>
             <div class="field">
               <label class="field__label" for="in_name"><span data-i18n="f_name">الاسم</span> <span class="req" data-i18n="f_req">(مطلوب)</span></label>
               <input class="input" id="in_name" name="الاسم / Name" type="text" autocomplete="name" required data-error-required="err_name" data-track-field="name">
@@ -199,17 +199,10 @@
                 <div class="field"><label class="field__label" for="in_web" data-i18n="f_web">الموقع أو حساب إنستغرام</label><input class="input ltr" id="in_web" name="ويبسايت أو انستاغرام / Website-Instagram" type="text" inputmode="url" autocomplete="url" placeholder="@handle"></div>
               </div></div>
             </details>
-            <div class="honey" aria-hidden="true"><label for="f_honey">Leave empty</label><input id="f_honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
-            <!-- No-JS fallback only. With JS the payload is built in assets/js/pages/workshops.js. -->
-            <input type="hidden" name="_subject" value="مشترك جديد — قائمة انتظار — AR">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="الحالة / Status" value="waitlist">
-            <input type="hidden" name="الورشة / Workshop" value="free">
-            <input type="hidden" name="_autoresponse" value="تم تسجيلك في قائمة انتظار ورشة «الذكاء الاصطناعي لعملك بأقل عدد من التطبيقات». عند تحديد الموعد القادم أرسل لك التاريخ ورابط التسجيل على هذا الإيميل وعلى واتساب. احفظ رقمي على واتساب: +971 52 234 6020. أحمد مهنا">
+            <!-- Submit opens WhatsApp with these details (assets/js/site.js, section 10). No-JS: opens the chat. -->
             <div class="form__actions" data-hero-cta>
-              <button class="btn btn--primary btn--block" type="submit"><span data-ws="submit">أبلغني بالموعد</span></button>
-              <p class="form__consent" data-i18n="f_consent">أستخدم بياناتك للتواصل بخصوص الورشة فقط.</p>
+              <button class="btn btn--primary btn--block" type="submit"><span data-ws="submit">سجّل عبر واتساب</span></button>
+              <p class="form__consent" data-i18n="f_consent">يفتح واتساب برسالة فيها بياناتك، فاضغط إرسال. أستخدمها للتواصل بخصوص الورشة فقط.</p>
             </div>
           </form>
 
@@ -233,7 +226,7 @@
             <div><dt data-i18n="ro_last">الجلسة السابقة</dt><dd><time data-ws-past datetime="2026-08-05">الأربعاء 5 أغسطس 2026</time></dd></div>
             <div><dt data-i18n="ro_len">المدة</dt><dd data-i18n="ro_len_v">ساعة واحدة</dd></div>
             <div><dt data-i18n="ro_mode">الشكل</dt><dd data-i18n="ro_mode_v">أونلاين، مباشر</dd></div>
-            <div><dt data-i18n="ro_link">رابط الحضور</dt><dd data-i18n="ro_link_v">يصلك على بريدك بعد التسجيل</dd></div>
+            <div><dt data-i18n="ro_link">رابط الحضور</dt><dd data-i18n="ro_link_v">يصلك على واتساب بعد التسجيل</dd></div>
             <div><dt data-i18n="ro_fee">الرسوم</dt><dd data-ws="ro_fee_v">تُعلن مع الموعد</dd></div>
             <div><dt data-i18n="ro_init">الجلسة الأولى</dt><dd class="faint" data-i18n-html="ro_init_v">أُقيمت دعماً لمبادرة دبي <a href="one-million-prompters.html">«مليون خبير لأوامر الذكاء الاصطناعي»</a></dd></div>
           </dl>
@@ -359,7 +352,7 @@
         </details>
         <details class="faq__item" id="faq-where">
           <summary><span data-i18n="faq3_q">كم مدتها وأين تُقام؟</span><svg class="icon faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <div class="details__body"><div class="faq__body"><p data-i18n="faq3_a">ساعة واحدة، أونلاين ومباشرة. يصلك رابط الحضور على بريدك بعد التسجيل.</p></div></div>
+          <div class="details__body"><div class="faq__body"><p data-i18n="faq3_a">ساعة واحدة، أونلاين ومباشرة. يصلك رابط الحضور على واتساب بعد التسجيل.</p></div></div>
         </details>
         <details class="faq__item" id="faq-fit">
           <summary><span data-i18n="faq4_q">لست صاحب عمل، هل تناسبني؟</span><svg class="icon faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -367,7 +360,7 @@
         </details>
         <details class="faq__item" id="faq-after">
           <summary><span data-i18n="faq5_q">ماذا يحدث بعد التسجيل؟</span><svg class="icon faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <div class="details__body"><div class="faq__body"><p data-ws="faq5_a">تصلك رسالة تأكيد على بريدك الآن. وعند تحديد الموعد أرسل لك التاريخ ورابط التسجيل على الإيميل وعلى واتساب.</p></div></div>
+          <div class="details__body"><div class="faq__body"><p data-ws="faq5_a">يفتح واتساب برسالة فيها بياناتك. أرسلها لأسجّلك، وعند تحديد الموعد أرسل لك التاريخ ورابط التسجيل على الإيميل وعلى واتساب.</p></div></div>
         </details>
       </div>
     </div>
@@ -480,12 +473,8 @@ const CONFIG = {
   durationMin: 60,
   /* The previous session, shown as proof. Keep it when you set a new eventDate. */
   lastSessionDate: "2026-08-05T17:00:00+04:00",
-  /* Calendar / attendance link. Emailed ONLY while registration is open. */
+  /* Calendar / attendance link. Not shown on the page: send it on WhatsApp to those who register. */
   workshopLink: "https://calendar.app.google/fxEBXsPWrW5nWF5E9",
-  /* Where registrations arrive (FormSubmit). */
-  formEmail: "ahmadmuhanna@gmail.com",
-  /* Optional Google Apps Script URL. Empty = FormSubmit. */
-  scriptURL: "",
   /* true = seats are full: registrations join the waitlist and get no link. */
   seatsFull: false,
   sessionType: "free",
@@ -563,45 +552,28 @@ const CONTENT = {
     ro_state_waitlist: "قائمة الانتظار مفتوحة", ro_state_open: "التسجيل مفتوح", ro_state_full: "المقاعد مكتملة",
     ro_next: "الموعد القادم", ro_next_tba: "يُعلن قريباً", gst: "بتوقيت الإمارات",
     ro_last: "الجلسة السابقة", ro_len: "المدة", ro_len_v: "ساعة واحدة", ro_mode: "الشكل", ro_mode_v: "أونلاين، مباشر",
-    ro_link: "رابط الحضور", ro_link_v: "يصلك على بريدك بعد التسجيل",
+    ro_link: "رابط الحضور", ro_link_v: "يصلك على واتساب بعد التسجيل",
     ro_fee: "الرسوم", ro_fee_v_waitlist: "تُعلن مع الموعد", ro_fee_v_open: "مجانية", ro_fee_v_full: "مجانية",
 
     f_h_waitlist: "انضم لقائمة الانتظار",
     f_h_open: "احجز مقعدك في ورشة {date}",
     f_h_full: "اكتملت مقاعد ورشة {date}",
     f_sub_waitlist: "الجلسة السابقة: {past_date}. سجّل لتعرف الموعد القادم أولاً، ولا دفع الآن.",
-    f_sub_open: "يصلك رابط الحضور على بريدك فور التسجيل.",
+    f_sub_open: "أرسل لك رابط الحضور على واتساب بعد أن تصلني رسالتك.",
     f_sub_full: "إذا تفرّغ مقعد أو فُتحت جلسة جديدة، تصلك رسالة أولاً.",
-    submit_waitlist: "أبلغني بالموعد", submit_open: "احجز مقعدي المجاني", submit_full: "أبلغني بالموعد",
-    returning: "أنت مسجّل في قائمة الانتظار من هذا الجهاز. سأرسل لك الموعد فور الإعلان عنه.",
-    returning_again: "سجّل شخصاً آخر",
+    submit_waitlist: "سجّل عبر واتساب", submit_open: "احجز مقعدي عبر واتساب", submit_full: "سجّل عبر واتساب",
+    returning: "بدأت التسجيل من هذا الجهاز عبر واتساب. إذا أرسلت الرسالة، أرسل لك الموعد فور الإعلان عنه.",
+    returning_again: "سجّل من جديد",
     f_name: "الاسم", f_req: "(مطلوب)", f_opt: "(اختياري)",
     f_phone: "رقم الواتساب", f_country: "رمز الدولة", f_phone_hint: "لإرسال الموعد على واتساب فقط",
     f_email: "البريد الإلكتروني",
     f_you: "أنت", f_c1: "موظف/ة", f_c2: "صاحب/ة عمل", f_c3: "مدير/ة أو قائد فريق", f_c4: "مستقل/ة", f_c5: "أخرى",
     f_exp: "مستواك في الذكاء الاصطناعي", f_e1: "مبتدئ", f_e2: "متوسط", f_e3: "متقدم",
     f_more: "تفاصيل إضافية (اختياري)", f_biz: "اسم الشركة أو النشاط", f_web: "الموقع أو حساب إنستغرام",
-    f_consent: "أستخدم بياناتك للتواصل بخصوص الورشة فقط.",
+    f_consent: "يفتح واتساب برسالة فيها بياناتك، فاضغط إرسال. أستخدمها للتواصل بخصوص الورشة فقط.",
     err_name: "اكتب اسمك.",
+    ok_guide: "ابدأ الدليل المجاني الآن",
 
-    ok_h_waitlist: "تمّ. أنت على قائمة الانتظار.",
-    ok_p_waitlist: "سأرسل لك موعد الورشة القادمة على {email} وعلى واتساب فور الإعلان عنه. أرسلت لك رسالة تأكيد الآن، وقد تصل إلى الرسائل غير المرغوبة.",
-    ok_h_open: "تم تأكيد مقعدك",
-    ok_p_open: "الورشة يوم {date}، الساعة {time} بتوقيت الإمارات. أرسلت رابط الحضور إلى {email}، وقد يصل إلى الرسائل غير المرغوبة.",
-    ok_h_full: "تمّ. أنت على قائمة الانتظار.",
-    ok_p_full: "إذا تفرّغ مقعد أو فُتحت جلسة جديدة، أرسل لك على {email} وعلى واتساب.",
-    ok_cal: "أضف الورشة إلى التقويم", ok_guide: "ابدأ الدليل المجاني الآن", ok_share: "أرسل الورشة لزميل على واتساب",
-    toast_ok_waitlist: "تم التسجيل. رسالة التأكيد في طريقها إلى بريدك.",
-    toast_ok_open: "تم تأكيد مقعدك. رابط الحضور في طريقه إلى بريدك.",
-    toast_ok_full: "تم التسجيل في قائمة الانتظار.",
-
-    mail_subject_waitlist: "مشترك جديد — قائمة انتظار",
-    mail_subject_open: "مشترك جديد بالورشة المجانية",
-    mail_subject_full: "مشترك جديد بالورشة المجانية — قائمة انتظار (المقاعد مكتملة)",
-    mail_reply_subject: "ورشة الذكاء الاصطناعي لعملك",
-    mail_reply_waitlist: "أهلاً {name}،\n\nتم تسجيلك في قائمة انتظار ورشة «الذكاء الاصطناعي لعملك بأقل عدد من التطبيقات».\n\nماذا بعد؟\n1) عند تحديد الموعد القادم، أرسل لك التاريخ ورابط التسجيل على هذا الإيميل وعلى واتساب.\n2) إلى ذلك الحين، ابدأ بالمحور الخامس من الدليل المجاني، وهو الأهم عملياً، وجرّب أداة بناء الطلبات:\nhttps://ahmadmuhanna.com/learn-ai?utm_source=email&utm_medium=autoresponse#m5\n3) احفظ رقمي على واتساب حتى تصلك رسالة الموعد: +971 52 234 6020\n\nعندك سؤال؟ ردّ على هذا الإيميل أو راسلني على واتساب.\n\nأحمد مهنا\nمدرب ذكاء اصطناعي، دبي",
-    mail_reply_open: "أهلاً {name}،\n\nتم تأكيد مقعدك في ورشة «الذكاء الاصطناعي لعملك بأقل عدد من التطبيقات».\n\nالموعد: {date}، الساعة {time} بتوقيت الإمارات.\nرابط الحضور وإضافة الورشة إلى تقويمك:\n{link}\n\nقبل الجلسة، اقرأ المحور الخامس من الدليل المجاني وجرّب أداة بناء الطلبات:\nhttps://ahmadmuhanna.com/learn-ai?utm_source=email&utm_medium=autoresponse#m5\n\nعندك سؤال؟ ردّ على هذا الإيميل أو راسلني على واتساب: +971 52 234 6020\n\nأحمد مهنا\nمدرب ذكاء اصطناعي، دبي",
-    mail_reply_full: "أهلاً {name}،\n\nاكتملت مقاعد ورشة «الذكاء الاصطناعي لعملك بأقل عدد من التطبيقات» يوم {date}، وسجّلتك في قائمة الانتظار.\n\nإذا تفرّغ مقعد أو فُتحت جلسة جديدة، أرسل لك على هذا الإيميل وعلى واتساب.\nاحفظ رقمي على واتساب حتى تصلك الرسالة: +971 52 234 6020\n\nإلى ذلك الحين، ابدأ بالمحور الخامس من الدليل المجاني:\nhttps://ahmadmuhanna.com/learn-ai?utm_source=email&utm_medium=autoresponse#m5\n\nأحمد مهنا\nمدرب ذكاء اصطناعي، دبي",
 
     out_h: "ما تخرج به من الورشة",
     out_1: "قائمة قصيرة بالأدوات التي تكفي مهام عملك اليومية، بدل عشرات التطبيقات.",
@@ -637,12 +609,12 @@ const CONTENT = {
     faq2_a_waitlist: "الانضمام لقائمة الانتظار مجاني ولا يلزمك بشيء. سعر الجلسة القادمة، إن وُجد، يُعلن مع موعدها.",
     faq2_a_open: "نعم، جلسة {date} مجانية.",
     faq2_a_full: "نعم، جلسة {date} مجانية، والانضمام لقائمة الانتظار مجاني أيضاً.",
-    faq3_q: "كم مدتها وأين تُقام؟", faq3_a: "ساعة واحدة، أونلاين ومباشرة. يصلك رابط الحضور على بريدك بعد التسجيل.",
+    faq3_q: "كم مدتها وأين تُقام؟", faq3_a: "ساعة واحدة، أونلاين ومباشرة. يصلك رابط الحضور على واتساب بعد التسجيل.",
     faq4_q: "لست صاحب عمل، هل تناسبني؟", faq4_a: "نعم. تناسب أصحاب الأعمال والمدراء والموظفين وكل مهتم، ولا تحتاج أي خلفية تقنية.",
     faq5_q: "ماذا يحدث بعد التسجيل؟",
-    faq5_a_waitlist: "تصلك رسالة تأكيد على بريدك الآن. وعند تحديد الموعد أرسل لك التاريخ ورابط التسجيل على الإيميل وعلى واتساب.",
-    faq5_a_open: "يصلك على بريدك فوراً رابط الحضور مع إمكانية إضافة الورشة إلى تقويمك.",
-    faq5_a_full: "تصلك رسالة تأكيد على بريدك الآن، وأرسل لك إذا تفرّغ مقعد أو فُتحت جلسة جديدة.",
+    faq5_a_waitlist: "يفتح واتساب برسالة فيها بياناتك. أرسلها لأسجّلك، وعند تحديد الموعد أرسل لك التاريخ ورابط التسجيل على الإيميل وعلى واتساب.",
+    faq5_a_open: "يفتح واتساب برسالة فيها بياناتك. أرسلها، وأرد عليك برابط الحضور.",
+    faq5_a_full: "يفتح واتساب برسالة فيها بياناتك. أرسلها لأسجّلك، وأراسلك إذا تفرّغ مقعد أو فُتحت جلسة جديدة.",
 
     nr_h: "ابدأ بالدليل المجاني إلى أن يُعلن الموعد",
     nr_p: "<span class=\"num\" data-count>9</span> محاور بالعربية، بدون تسجيل.",
@@ -682,42 +654,28 @@ const CONTENT = {
     ro_state_waitlist: "Waitlist open", ro_state_open: "Registration open", ro_state_full: "Fully booked",
     ro_next: "Next session", ro_next_tba: "Announced soon", gst: "UAE time",
     ro_last: "Last session", ro_len: "Length", ro_len_v: "1 hour", ro_mode: "Format", ro_mode_v: "Live, online",
-    ro_link: "Joining link", ro_link_v: "Emailed when you register",
+    ro_link: "Joining link", ro_link_v: "Sent on WhatsApp after you register",
     ro_fee: "Fee", ro_fee_v_waitlist: "Announced with the date", ro_fee_v_open: "Free", ro_fee_v_full: "Free",
 
     f_h_waitlist: "Join the waitlist",
     f_h_open: "Reserve your seat for {date}",
     f_h_full: "The {date} workshop is full",
     f_sub_waitlist: "Last session: {past_date}. Join to hear the next date first. Nothing to pay now.",
-    f_sub_open: "The joining link reaches your email as soon as you register.",
+    f_sub_open: "I send the joining link on WhatsApp once your message arrives.",
     f_sub_full: "If a seat frees up or a new session opens, you’ll hear first.",
-    submit_waitlist: "Notify me of the date", submit_open: "Reserve my free seat", submit_full: "Notify me of the date",
-    returning: "You’re already on the waitlist from this device. I’ll send you the date as soon as it’s set.",
-    returning_again: "Register someone else",
+    submit_waitlist: "Join via WhatsApp", submit_open: "Reserve my seat via WhatsApp", submit_full: "Join via WhatsApp",
+    returning: "You started registering on WhatsApp from this device. If you sent the message, I’ll send you the date as soon as it’s set.",
+    returning_again: "Register again",
     f_name: "Name", f_req: "(required)", f_opt: "(optional)",
     f_phone: "WhatsApp number", f_country: "Country code", f_phone_hint: "Only used to send you the date on WhatsApp",
     f_email: "Email",
     f_you: "You are", f_c1: "Employee", f_c2: "Business owner", f_c3: "Manager or team lead", f_c4: "Freelancer", f_c5: "Other",
     f_exp: "Your AI level", f_e1: "Beginner", f_e2: "Intermediate", f_e3: "Advanced",
     f_more: "Additional details (optional)", f_biz: "Company or business name", f_web: "Website or Instagram",
-    f_consent: "Your details are used only to contact you about the workshop.",
+    f_consent: "Opens WhatsApp with your details filled in; just press send. I use them only to contact you about the workshop.",
     err_name: "Enter your name.",
+    ok_guide: "Start the free guide now",
 
-    ok_h_waitlist: "Done. You’re on the waitlist.",
-    ok_p_waitlist: "I’ll send the next workshop date to {email} and on WhatsApp as soon as it’s announced. A confirmation is on its way now; check spam if you don’t see it.",
-    ok_h_open: "Your seat is confirmed",
-    ok_p_open: "The workshop is on {date} at {time} UAE time. The joining link is on its way to {email}; check spam if you don’t see it.",
-    ok_h_full: "Done. You’re on the waitlist.",
-    ok_p_full: "If a seat frees up or a new session opens, I’ll write to {email} and on WhatsApp.",
-    ok_cal: "Add the workshop to your calendar", ok_guide: "Start the free guide now", ok_share: "Send this workshop to a colleague on WhatsApp",
-    toast_ok_waitlist: "You’re registered. A confirmation is on its way to your email.",
-    toast_ok_open: "Seat confirmed. The joining link is on its way to your email.",
-    toast_ok_full: "You’re on the waitlist.",
-
-    mail_reply_subject: "AI for your business workshop",
-    mail_reply_waitlist: "Hi {name},\n\nYou’re on the waitlist for the online workshop \"AI for your business, with fewer apps\".\n\nWhat happens next\n1) When the next date is set, I’ll send it with the registration link to this email and on WhatsApp.\n2) Until then, start with module 5 of the free guide, the most practical one, and try the prompt builder:\nhttps://ahmadmuhanna.com/learn-ai?lang=en&utm_source=email&utm_medium=autoresponse#m5\n3) Save my WhatsApp number so the date message reaches you: +971 52 234 6020\n\nQuestions? Reply to this email or message me on WhatsApp.\n\nAhmad Muhanna\nAI trainer, Dubai",
-    mail_reply_open: "Hi {name},\n\nYour seat is confirmed for the online workshop \"AI for your business, with fewer apps\".\n\nWhen: {date}, {time} UAE time.\nJoining link (add it to your calendar):\n{link}\n\nBefore the session, read module 5 of the free guide and try the prompt builder:\nhttps://ahmadmuhanna.com/learn-ai?lang=en&utm_source=email&utm_medium=autoresponse#m5\n\nQuestions? Reply to this email or message me on WhatsApp: +971 52 234 6020\n\nAhmad Muhanna\nAI trainer, Dubai",
-    mail_reply_full: "Hi {name},\n\nThe {date} session of \"AI for your business, with fewer apps\" is full, so you’re on the waitlist.\n\nIf a seat frees up or a new session opens, I’ll write to this email and on WhatsApp.\nSave my WhatsApp number so the message reaches you: +971 52 234 6020\n\nUntil then, start with module 5 of the free guide:\nhttps://ahmadmuhanna.com/learn-ai?lang=en&utm_source=email&utm_medium=autoresponse#m5\n\nAhmad Muhanna\nAI trainer, Dubai",
 
     out_h: "What you leave with",
     out_1: "A short list of tools that covers your daily work, instead of dozens of apps.",
@@ -753,12 +711,12 @@ const CONTENT = {
     faq2_a_waitlist: "Joining the waitlist is free and commits you to nothing. The price of the next session, if there is one, comes with the date.",
     faq2_a_open: "Yes, the {date} session is free.",
     faq2_a_full: "Yes, the {date} session is free, and so is the waitlist.",
-    faq3_q: "How long is it, and where?", faq3_a: "One hour, live online. The joining link reaches you by email after you register.",
+    faq3_q: "How long is it, and where?", faq3_a: "One hour, live online. The joining link reaches you on WhatsApp after you register.",
     faq4_q: "I’m not a business owner. Is it for me?", faq4_a: "Yes. It suits business owners, managers, employees and anyone interested, with no technical background needed.",
     faq5_q: "What happens after I register?",
-    faq5_a_waitlist: "A confirmation reaches your email now. When the date is set, I send it with the registration link by email and on WhatsApp.",
-    faq5_a_open: "The joining link reaches your email straight away, with the option to add the workshop to your calendar.",
-    faq5_a_full: "A confirmation reaches your email now, and I’ll write if a seat frees up or a new session opens.",
+    faq5_a_waitlist: "WhatsApp opens with your details filled in. Send the message and I’ll add you. When the date is set, I send it with the registration link by email and on WhatsApp.",
+    faq5_a_open: "WhatsApp opens with your details filled in. Send the message and I’ll reply with the joining link.",
+    faq5_a_full: "WhatsApp opens with your details filled in. Send the message and I’ll add you, then write if a seat frees up or a new session opens.",
 
     nr_h: "Start with the free guide while you wait",
     nr_p: "<span class=\"num\" data-count>9</span> modules, no sign-up.",
@@ -790,9 +748,9 @@ Object.assign(CONTENT.ar, TICKER_AR);
 Object.assign(CONTENT.en, TICKER, { tk_len: "60 MIN · LIVE · ONLINE", tk_tz: "GST · UTC+04:00", term_session: "session · next", term_prompt: "prompt · m05" });
 /* ===== End of edit zone ===== */
 </script>
-<script src="assets/js/site.js?v=20261008d" defer></script>
+<script src="assets/js/site.js?v=20270101a" defer></script>
 <script src="assets/js/motion.js" defer></script>
-<script src="assets/js/pages/workshops.js?v=20261008d" defer></script>
+<script src="assets/js/pages/workshops.js?v=20270101a" defer></script>
 <script src="ai-tracker.js" defer></script>
 </body>
 </html>

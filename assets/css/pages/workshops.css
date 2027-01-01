@@ -56,7 +56,6 @@ html[lang="en"] .ws-panel__title { font-size: 1.625rem; line-height: 1.15; }
 .ws-panel .details__body .stack { padding-block: var(--s-3) var(--s-1); }
 .ws-panel .form-success { padding: 0; background: none; border: 0; }
 .ws-panel .form-success h3 { font-family: var(--font-display); font-size: var(--fs-h3); line-height: var(--lh-h3); }
-.ws-success__actions { display: grid; gap: var(--s-3); margin-block-start: var(--s-2); }
 .ws-success__when { font-weight: 600; color: var(--c-ink); }
 
 /* Proof beside the submit button */
@@ -273,11 +272,6 @@ html[lang="en"] .ws-final__h { line-height: 1; }
 }
 .btn--primary .ws-ripple { background: color-mix(in srgb, var(--c-on-signal) 22%, transparent); }
 @keyframes ws-ripple { from { transform: scale(0); opacity: 1; } to { transform: scale(var(--ripple-scale, 30)); opacity: 0; } }
-/* Submit success morph */
-.ws-page .btn.ws-done { background: var(--c-success); color: var(--c-bg); }
-.ws-page .btn.ws-done > :not(.ws-done__check) { opacity: 0; }
-.ws-done__check { position: absolute; inset: 0; margin: auto; width: 1.5rem; height: 1.5rem; }
-.ws-done__check path { stroke-dasharray: 30; animation: am-draw 320ms var(--ease-out) both; }
 
 /* Links: the underline draws in from the inline-start edge */
 .ws-page .link { text-decoration: none; }

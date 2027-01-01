@@ -11,7 +11,7 @@
    02 UI strings + icons   07 Toasts              12 Testimonials
    03 i18n                 08 Copy to clipboard   13 Dialog sheet
    04 Header + menu        09 Phone + validation  14 Tracking
-   05 Sticky CTA bar       10 Forms (FormSubmit)  15 Boot
+   05 Sticky CTA bar       10 Forms (WhatsApp)    15 Boot
    01b Theme (light/dark)
    ===================================================================== */
 (function () {
@@ -23,7 +23,6 @@
 
   var AM = window.AM = window.AM || {};
   AM.WA_NUMBER = '971522346020';
-  AM.FORM_ENDPOINT = 'https://formsubmit.co/ajax/ahmadmuhanna@gmail.com';
 
   /* ---------- 01 Core helpers ---------- */
   function $(s, c) { return (c || d).querySelector(s); }
@@ -180,13 +179,13 @@
       err_phone_sa: 'أدخل رقم موبايل سعودياً مثل 050 123 4567',
       err_phone_other: 'اكتب الرقم مع رمز الدولة، مثل 971501234567',
       did_you_mean: 'هل تقصد {email}؟',
-      sending: 'جارٍ الإرسال…',
       wa_opens: '(يفتح واتساب)',
       copied: 'تم النسخ',
       copied_toast: 'تم النسخ إلى الحافظة.',
       copy_failed: 'تعذّر النسخ. حدّد النص وانسخه يدوياً.',
-      form_fail: 'تعذّر الإرسال. حاول مرة أخرى، أو أرسل بياناتك على واتساب.',
-      form_fail_btn: 'أرسل بياناتي على واتساب',
+      join_h: 'بقيت خطوة واحدة: اضغط إرسال في واتساب',
+      join_p: 'فتحنا لك واتساب برسالة جاهزة فيها بياناتك. يصلني تسجيلك عندما ترسلها، وسأرد عليك هناك.',
+      join_again: 'لم يفتح واتساب؟ افتحه من هنا',
       toast_close: 'إغلاق التنبيه',
       menu_open: 'فتح القائمة',
       menu_close: 'إغلاق القائمة',
@@ -210,13 +209,13 @@
       err_phone_sa: 'Enter a Saudi mobile like 050 123 4567',
       err_phone_other: 'Include the country code, like 971501234567',
       did_you_mean: 'Did you mean {email}?',
-      sending: 'Sending…',
       wa_opens: '(opens WhatsApp)',
       copied: 'Copied',
       copied_toast: 'Copied to clipboard.',
       copy_failed: 'Couldn’t copy. Select the text and copy it manually.',
-      form_fail: 'Couldn’t send. Try again, or send your details on WhatsApp.',
-      form_fail_btn: 'Send my details on WhatsApp',
+      join_h: 'One step left: press send in WhatsApp',
+      join_p: 'WhatsApp opened with a ready message that includes your details. I receive your registration once you send it, and I’ll reply there.',
+      join_again: 'Didn’t open? Open WhatsApp',
       toast_close: 'Dismiss',
       menu_open: 'Open menu',
       menu_close: 'Close menu',
@@ -558,7 +557,14 @@
       paid_q: 'مرحباً أحمد، عندي سؤال قبل الدفع لورشة {date}:\n____',
       receipt: 'مرحباً أحمد، دفعت رسوم ورشة {date} (50 درهماً) عبر Ziina.\nالاسم الكامل: ____\nأرفقت صورة الإيصال.',
       guide_q: 'مرحباً أحمد، أقرأ دليل «مدخل إلى الذكاء الاصطناعي» (المحور {n}) وعندي سؤال:\n____',
-      form_fail: 'مرحباً أحمد، حاولت التسجيل في قائمة انتظار الورشة ولم يعمل النموذج.\nالاسم: {name}\nالإيميل: {email}',
+      /* Registration forms: {intro} is one of the join_* lines below */
+      join: '{intro}\nالاسم: {name}\nواتساب: {phone}\nالإيميل: {email}\nأنا: {role}\nمستواي في الذكاء الاصطناعي: {level}\nالشركة أو النشاط: {company}\nالموقع أو إنستغرام: {web}\nOne Million Prompters: {omp}',
+      join_free_waitlist: 'مرحباً أحمد، أرغب بالتسجيل في قائمة انتظار الورشة الأونلاين المجانية «الذكاء الاصطناعي لعملك بأقل عدد من التطبيقات».',
+      join_free_open: 'مرحباً أحمد، أرغب بحجز مقعد في الورشة الأونلاين المجانية «الذكاء الاصطناعي لعملك بأقل عدد من التطبيقات» يوم {date}.',
+      join_free_full: 'مرحباً أحمد، مقاعد الورشة المجانية يوم {date} مكتملة، وأرغب بالانضمام إلى قائمة الانتظار.',
+      join_paid_waitlist: 'مرحباً أحمد، أرغب بالتسجيل في قائمة انتظار الورشة الأونلاين المدفوعة (50 درهماً) «الذكاء الاصطناعي لعملك بأقل عدد من التطبيقات».',
+      join_paid_full: 'مرحباً أحمد، مقاعد الورشة المدفوعة يوم {date} مكتملة، وأرغب بالانضمام إلى قائمة الانتظار.',
+      join_omp: 'مرحباً أحمد، أرغب بالتسجيل في قائمة انتظار الورشة الأونلاين المجانية (من صفحة One Million Prompters).',
       share_module: 'شرح مبسّط بالعربي عن {title} من أحمد مهنا، مجاني وبدون تسجيل:\nhttps://ahmadmuhanna.com/learn-ai?utm_source=whatsapp&utm_medium=share&utm_content=m{n}#m{n}',
       share_prompt: 'جرّب هذا الطلب، بنيته بطريقة العناصر الأربعة:\n{prompt}\n\nالأداة مجانية: https://ahmadmuhanna.com/learn-ai?utm_source=whatsapp&utm_medium=share&utm_content=builder#builder',
       share_guide: 'أنهيت دليل «مدخل إلى الذكاء الاصطناعي» بالعربي، 9 محاور في 20 دقيقة تقريباً:\nhttps://ahmadmuhanna.com/learn-ai?utm_source=whatsapp&utm_medium=share&utm_content=guide',
@@ -573,7 +579,13 @@
       paid_q: 'Hi Ahmad, a question before I pay for the {date} workshop:\n____',
       receipt: 'Hi Ahmad, I’ve paid the AED 50 fee for the {date} workshop via Ziina.\nFull name: ____\nReceipt screenshot attached.',
       guide_q: 'Hi Ahmad, I’m reading the "Introduction to AI" guide (module {n}) and have a question:\n____',
-      form_fail: 'Hi Ahmad, I tried to join the workshop waitlist but the form didn’t go through.\nName: {name}\nEmail: {email}',
+      join: '{intro}\nName: {name}\nWhatsApp: {phone}\nEmail: {email}\nI’m: {role}\nMy AI level: {level}\nCompany or business: {company}\nWebsite or Instagram: {web}\nOne Million Prompters: {omp}',
+      join_free_waitlist: 'Hi Ahmad, I’d like to join the waitlist for the free online workshop "AI for your business, with fewer apps".',
+      join_free_open: 'Hi Ahmad, I’d like to reserve a seat in the free online workshop "AI for your business, with fewer apps" on {date}.',
+      join_free_full: 'Hi Ahmad, the free workshop on {date} is full, and I’d like to join the waitlist.',
+      join_paid_waitlist: 'Hi Ahmad, I’d like to join the waitlist for the paid online workshop (AED 50) "AI for your business, with fewer apps".',
+      join_paid_full: 'Hi Ahmad, the paid workshop on {date} is full, and I’d like to join the waitlist.',
+      join_omp: 'Hi Ahmad, I’d like to join the waitlist for the free online workshop (from the One Million Prompters page).',
       share_module: 'A clear, free explainer on {title} by Ahmad Muhanna, no sign-up:\nhttps://ahmadmuhanna.com/learn-ai?lang=en&utm_source=whatsapp&utm_medium=share&utm_content=m{n}#m{n}',
       share_prompt: 'Try this prompt, built with the four-part method:\n{prompt}\n\nThe builder is free: https://ahmadmuhanna.com/learn-ai?lang=en&utm_source=whatsapp&utm_medium=share&utm_content=builder#builder',
       share_guide: 'I finished the "Introduction to AI" guide, 9 modules in about 20 minutes:\nhttps://ahmadmuhanna.com/learn-ai?lang=en&utm_source=whatsapp&utm_medium=share&utm_content=guide',
@@ -810,7 +822,7 @@
   /* Returns '' when valid, otherwise the error message. Rules:
      required · type=email · data-phone (UAE-first) · minlength · data-error-<rule>="CONTENT key" */
   AM.validateField = function (el) {
-    if (el.disabled || el.type === 'hidden' || el.closest('.honey')) return '';
+    if (el.disabled || el.type === 'hidden') return '';
     var v = (el.type === 'radio' || el.type === 'checkbox') ? null : AM.digits(el.value).trim();
     var custom = function (rule, fallback) { var k = el.getAttribute('data-error-' + rule); return (k && AM.t(k)) || AM.t(fallback); };
 
@@ -847,50 +859,23 @@
     box.appendChild(d.createTextNode(text[1] || ''));
   }
 
-  /* ---------- 10 Forms (FormSubmit) ---------- */
-  function setBusy(btn, busy) {
-    if (!btn) return;
-    if (busy) {
-      btn.style.minWidth = btn.offsetWidth + 'px';
-      if (!$('.btn__spinner', btn)) btn.insertAdjacentHTML('beforeend', '<span class="btn__spinner" aria-hidden="true"></span>');
-      var sr = $('.btn__busy-sr', btn);
-      if (!sr) { sr = d.createElement('span'); sr.className = 'sr-only btn__busy-sr'; btn.appendChild(sr); }
-      sr.textContent = UI[AM.lang].sending;
-      btn.setAttribute('aria-busy', 'true');
-      btn.disabled = true;
-    } else {
-      btn.removeAttribute('aria-busy');
-      btn.disabled = false;
-      btn.style.minWidth = '';
-      var s = $('.btn__busy-sr', btn); if (s) s.remove();
-    }
-  }
-  AM.setBusy = setBusy;
+  /* ---------- 10 Forms (WhatsApp) ---------- */
+  /* Registration forms have no server: a valid submit opens WhatsApp with a
+     ready message to Ahmad that carries everything the visitor typed. He
+     receives it once the visitor presses send, and the panel says so.
 
-  /* POST JSON to FormSubmit. Resolves on {success:"true"}, rejects otherwise. */
-  AM.submit = function (payload, endpoint) {
-    return fetch(endpoint || AM.FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (json) {
-        if (res.ok && (json.success === true || json.success === 'true')) return json;
-        var err = new Error(json.message || 'Form submit failed'); err.response = json; throw err;
-      });
-    });
-  };
-
-  /* AM.initForm(form, {
-       name: 'waitlist',                   // for tracking
-       payload: function (form, data) {}, // REQUIRED: returns the exact FormSubmit object (page keeps its keys)
-       endpoint: AM.FORM_ENDPOINT,         // optional
-       onSuccess: function (form, payload, json) {}, // optional; default renders opts.success
-       success: { title, body, html },     // optional default success panel content
-       onError: function (form, err) {}    // optional; default shows the WhatsApp fallback
+     AM.initForm(form, {
+       name: 'waitlist',                // for tracking
+       message: function (form, data) { // REQUIRED: what goes into the message
+         return { kind: 'free_waitlist',  // picks the join_<kind> opening line
+                  date: '…',              // optional, for openings with {date}
+                  vars: { role, level, company, web, omp } }; }, // all optional
+       actions: '<a …>',                // optional extra buttons under the panel
+       onSent: function (form, panel) {} // optional
      })
+     Name, phone and email are read from the form. Lines left empty are dropped.
      data = { values: {name/id: value}, phone: {e164, display, iso}|null, email }
-     Field names are never changed. Validation: on blur, then on input once flagged. */
+     Validation: on blur, then on input once flagged. */
   AM.initForm = function (form, opts) {
     if (!form || form.__am) return;
     form.__am = true;
@@ -949,27 +934,26 @@
       }
       status.textContent = '';
 
-      /* Honeypot: bots fill it; humans never see it. Pretend success. */
-      var honey = $('[name="_honey"]', form);
       var data = collect(form);
-      var payload = typeof opts.payload === 'function' ? opts.payload(form, data) : data.values;
-      var btn = $('[type="submit"]', form);
-      if (honey && honey.value) { done(payload, {}); return; }
-
-      setBusy(btn, true);
-      AM.submit(payload, opts.endpoint).then(function (json) {
-        done(payload, json);
-      }, function (err) {
-        setBusy(btn, false);
-        AM.track('form_submit', { form: opts.name || 'form', result: 'error' });
-        if (opts.onError) opts.onError(form, err, data); else defaultError(form, data);
-      });
-
-      function done(p, json) {
-        setBusy(btn, false);
-        AM.track('form_submit', { form: opts.name || 'form', result: 'success', ms_to_submit: t0 ? Date.now() - t0 : 0 });
-        if (opts.onSuccess) opts.onSuccess(form, p, json, data); else AM.formSuccess(form, opts.success || {});
-      }
+      var msg = opts.message(form, data);
+      var vars = Object.assign({
+        intro: AM.waText('join_' + msg.kind, { date: msg.date }),
+        name: data.values['الاسم / Name'] || '',
+        /* LRM keeps the + on the left inside an Arabic line */
+        phone: (AM.lang === 'ar' ? '\u200E' : '') + ((data.phone && data.phone.e164) || ''),
+        email: data.email
+      }, msg.vars || {});
+      AM.track('form_submit', { form: opts.name || 'form', result: 'whatsapp', ms_to_submit: t0 ? Date.now() - t0 : 0 });
+      /* Panel first: if the popup is blocked, WhatsApp takes over this tab */
+      var actions = '<div class="form-success__actions"><a class="btn btn--wa btn--block" href="https://wa.me/' + AM.WA_NUMBER + '" data-wa="join">' +
+        AM.icon('whatsapp') + '<span></span></a>' + (typeof opts.actions === 'function' ? opts.actions() : (opts.actions || '')) + '</div>';
+      var panel = AM.formSuccess(form, { icon: AM.icon('whatsapp', 'form-success__mark'), title: UI[AM.lang].join_h, body: UI[AM.lang].join_p, html: actions });
+      var again = $('[data-wa="join"]', panel);
+      again.setAttribute('data-wa-vars', JSON.stringify(vars));
+      $('span', again).textContent = UI[AM.lang].join_again;
+      refreshWaLinks(again);
+      if (opts.onSent) opts.onSent(form, panel);
+      AM.waOpen('join', vars, { section: opts.name || form.id || 'form' });
     });
   };
 
@@ -992,12 +976,12 @@
   }
   AM.collectForm = collect;
 
-  /* Default success: swap the form for a panel and move focus to its heading */
+  /* Swap the form for a panel and move focus to its heading */
   AM.formSuccess = function (form, s) {
     var panel = d.createElement('div');
     panel.className = 'form-success';
     panel.setAttribute('role', 'status');
-    panel.innerHTML = '<svg class="form-success__mark icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
+    panel.innerHTML = (s.icon || '<svg class="form-success__mark icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>') +
       '<h3 tabindex="-1"></h3><p class="muted"></p>' + (s.html || '');
     $('h3', panel).textContent = s.title || '';
     $('p', panel).textContent = s.body || '';
@@ -1005,22 +989,6 @@
     $('h3', panel).focus();
     return panel;
   };
-
-  function defaultError(form, data) {
-    var box = $('.form__fail', form);
-    if (!box) {
-      box = d.createElement('div'); box.className = 'form__fail'; box.setAttribute('role', 'alert');
-      var anchor = $('.form__actions', form) || $('[type="submit"]', form);
-      anchor.parentNode.insertBefore(box, anchor.nextSibling);
-    }
-    var name = data.values['الاسم / Name'] || data.values.name || '';
-    box.innerHTML = '<p></p><a class="btn btn--wa btn--block" data-wa="form_fail">' + AM.icon('whatsapp') + '<span></span></a>';
-    $('p', box).textContent = UI[AM.lang].form_fail;
-    $('span', box).textContent = UI[AM.lang].form_fail_btn;
-    $('a', box).setAttribute('data-wa-vars', JSON.stringify({ name: name, email: data.email }));
-    refreshWaLinks($('a', box));
-    AM.toast(UI[AM.lang].form_fail, { type: 'error' });
-  }
 
   /* ---------- 11 Session state ---------- */
   /* AM.session.state(CONFIG) -> 'upcoming' | 'live' | 'past' | 'none'
@@ -1218,9 +1186,8 @@
      waitlist sign-up on this device, or after a WhatsApp click this session.
      Close: the x button, Esc or a click on the backdrop. While the session is
      open for booking, it links to the booking page instead of collecting details.
-     It posts to FormSubmit with the same field names as the waitlist form, plus
-     Source = "popup · <page>". No email field, so there is no autoresponse:
-     Ahmad confirms on WhatsApp. Optional CONFIG.leadCatcher.copy overrides the
+     Submitting opens WhatsApp with the details filled in, like every other
+     form (see 10 Forms). Optional CONFIG.leadCatcher.copy overrides the
      text per language (see T below). */
   var LEAD = {
     ar: {
@@ -1233,11 +1200,9 @@
       name: 'الاسم',
       phone: 'رقم الواتساب',
       country: 'رمز الدولة',
-      submit: 'أرسل لي الموعد',
-      consent: 'رسالة واحدة على واتساب عند الإعلان عن الموعد. لا رسائل تسويقية.',
+      submit: 'سجّل عبر واتساب',
+      consent: 'يفتح واتساب برسالة فيها بياناتك. أراسلك عند الإعلان عن الموعد، ولا رسائل تسويقية.',
       close: 'إغلاق',
-      ok_title: 'تم، أنت في القائمة',
-      ok_body: 'سأرسل لك الموعد على واتساب فور الإعلان عنه. احفظ رقمي: ‎+971 52 234 6020‎',
       ok_guide: 'إلى أن يحين الموعد: الدليل المجاني'
     },
     en: {
@@ -1250,11 +1215,9 @@
       name: 'Name',
       phone: 'WhatsApp number',
       country: 'Country code',
-      submit: 'Send me the date',
-      consent: 'One WhatsApp message when the date is set. No marketing.',
+      submit: 'Join via WhatsApp',
+      consent: 'Opens WhatsApp with your details filled in. I’ll message you when the date is set. No marketing.',
       close: 'Close',
-      ok_title: 'Done, you’re on the list',
-      ok_body: 'I’ll send the date on WhatsApp as soon as it’s set. Save my number: +971 52 234 6020',
       ok_guide: 'Until then: the free guide'
     }
   };
@@ -1298,13 +1261,12 @@
         '<h2 class="lc__h" id="lead-h" tabindex="-1" autofocus data-l="title"></h2>' +
         '<p class="lc__p" id="lead-p"></p>' +
         '<a class="btn btn--primary btn--block" href="free-workshop.html#register" data-lead-book hidden data-track="cta_click" data-cta="lead_book" data-target="form"><span data-l="cta_open"></span>' + AM.icon('arrow', 'icon--dir') + '</a>' +
-        '<form class="form lc__form" action="' + AM.FORM_ENDPOINT.replace('/ajax', '') + '" method="POST">' +
+        '<form class="form lc__form" action="https://wa.me/' + AM.WA_NUMBER + '">' +
           '<div class="field"><label class="field__label" for="lead_name" data-l="name"></label>' +
             '<input class="input" id="lead_name" name="الاسم / Name" type="text" autocomplete="name" required data-error-required="err_name"></div>' +
           '<div class="field"><label class="field__label" for="lead_phone" data-l="phone"></label>' +
             '<div class="phone"><select class="select" id="lead_country" name="رمز الدولة / Country code">' + codes + '</select>' +
             '<input class="input" id="lead_phone" name="رقم الهاتف / Phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="050 123 4567" required data-phone data-phone-country="#lead_country"></div></div>' +
-          '<div class="honey" aria-hidden="true"><label for="lead_honey">Leave empty</label><input id="lead_honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>' +
           '<div class="form__actions"><button class="btn btn--primary btn--block" type="submit"><span data-l="submit"></span></button>' +
           '<p class="form__consent" data-l="consent"></p></div>' +
         '</form>' +
@@ -1355,30 +1317,16 @@
 
     AM.initForm(form, {
       name: 'lead_popup',
-      payload: function (f, data) {
-        return {
-          _subject: 'مشترك جديد — قائمة انتظار (نافذة الموقع) — ' + AM.lang.toUpperCase(),
-          _template: 'table',
-          _captcha: 'false',
-          'الاسم / Name': data.values['الاسم / Name'] || '',
-          'رقم الهاتف / Phone': (data.phone && data.phone.e164) || data.values['رقم الهاتف / Phone'] || '',
-          'الحالة / Status': 'waitlist',
-          'الورشة / Workshop': 'free',
-          'المصدر / Source': 'popup · ' + page,
-          'اللغة / Language': AM.lang
-        };
+      message: function () { return { kind: 'free_waitlist' }; },
+      actions: function () {
+        return onGuide ? '' : '<a class="link" href="learn-ai.html' + (AM.lang === 'en' ? '?lang=en' : '') + '" data-lead-away data-track="cta_click" data-cta="lead_success_guide"><span>' + T('ok_guide') + '</span>' + AM.icon('arrow', 'icon--dir') + '</a>';
       },
-      onSuccess: function () {
+      onSent: function () {
         done = true;
         AM.store.set('am_lead_done', String(Date.now()));
         AM.store.set('am_waitlisted', JSON.stringify({ ts: Date.now(), state: 'waitlist', ws: 'popup' }));
         AM.track('lead_submit', { page: page });
         var alt = $('.lc__alt', dlg); if (alt) alt.remove();
-        var panel = AM.formSuccess(form, {
-          title: T('ok_title'), body: T('ok_body'),
-          html: onGuide ? '' : '<a class="link" href="learn-ai.html' + (AM.lang === 'en' ? '?lang=en' : '') + '" data-lead-away data-track="cta_click" data-cta="lead_success_guide"><span></span>' + AM.icon('arrow', 'icon--dir') + '</a>'
-        });
-        var g = $('a span', panel); if (g) g.textContent = T('ok_guide');
         ['#lead-p', '#lead-h', '.lc__eyebrow'].forEach(function (s) { $(s, dlg).hidden = true; });
         dlg.setAttribute('aria-labelledby', '');
       }

@@ -901,9 +901,6 @@ details > .details__body { overflow: hidden; }
 .form__status:empty { display: none; }
 .form__actions { display: grid; gap: var(--s-3); }
 .form__consent { font-size: var(--fs-small); color: var(--c-ink-3); line-height: 1.5; }
-.form__fail { display: grid; gap: var(--s-3); padding: var(--s-4); border: var(--bw) solid var(--c-danger); border-radius: var(--r-md); }
-.form__fail p { color: var(--c-ink); font-size: var(--fs-small); }
-.honey { position: absolute !important; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Success panel replaces the form in place */
 .form-success { display: grid; gap: var(--s-4); padding: var(--s-5); background: var(--c-raised); border: var(--bw) solid var(--c-line-strong); border-radius: var(--r-lg); animation: am-fade-in var(--dur-3) var(--ease-out); }
@@ -911,6 +908,7 @@ details > .details__body { overflow: hidden; }
 .form-success__mark path { stroke-dasharray: 30; stroke-dashoffset: 0; animation: am-draw var(--dur-3) var(--ease-out); }
 @keyframes am-draw { from { stroke-dashoffset: 30; } }
 .form-success h3:focus { outline: none; }
+.form-success__actions { display: grid; gap: var(--s-3); margin-block-start: var(--s-2); }
 
 /* ---------- 17 Toasts ---------- */
 .toast-region {
